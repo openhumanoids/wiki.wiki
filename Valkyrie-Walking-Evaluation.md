@@ -10,7 +10,7 @@ We developed a tool to generate repeatable footstep plans. The user can specify:
 * number of steps (Num Steps)
 * lateral gap between right and left footstep (Step Width)
 * forward distance between consecutive steps of the same foot (i.e. between two left footsteps) (Forward Step)
-  * (This is twice the distance called "Forward step" in the Drake footstep planner)
+  * **This is twice the distance called "Forward step" in the Drake footstep planner**
   * 0.6m corresponds to the heel of the leading foot being about 0.02m beyond the other foot's toe
 * transfer time that is the lateral balance time from one leg to the other (IHMC Transfer Time)
 * swing time that is the time of a step forward (IHMC Swing Time)
