@@ -1,3 +1,5 @@
+This is for Valkyrie
+
 ### IHMC Estimation
 #### Yaw Rate Bias
 - example bias estimation when standing still: -0.0008-0.001 rad/sec
