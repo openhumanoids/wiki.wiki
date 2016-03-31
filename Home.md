@@ -39,3 +39,4 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
 ### Testing
  * [Unit testing](Unit-Testing)
  * [Director](Director)
+ * [Making Videos](Making-Videos)
