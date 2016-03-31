@@ -5,7 +5,6 @@
  * [Updating Valkyrie URDF to match IHMC URDF](https://github.com/ipab-slmc/ipab-distro/wiki/Updating-Valkyrie-URDF-to-match-IHMC-URDF) (out of date)
  * [Valkyrie Hands](https://github.com/ipab-slmc/ipab-distro/wiki/Valkyrie-Hands)
  * [Valkyrie Training at NASA](Valkyrie-Training)
- * [Valkyrie Installation](Valkyrie-Installation)
  * [Operating Valkyrie](Valkyrie-Operation)
  * [Calibrating Valkyrie's Joints](Calibrating-Valkyrie's-Joints)
  * [Debugging](Valkyrie-debugging-tools)
