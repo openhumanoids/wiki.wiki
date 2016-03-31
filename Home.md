@@ -33,6 +33,7 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [SCS Estimator](SCS-Estimator)
 
 ### Sensing and state estimation
+ * [State-Estimation-Performance](State-Estimation-Performance)
  * [Transforms in LCM and Designer](Transforms)
  * [Running the multisense](Running-the-multisense)
 
