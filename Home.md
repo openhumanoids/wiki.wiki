@@ -23,7 +23,6 @@
  * [Customized Valkyrie simulation in SCS](Valkyrie-IPAB-simulator-in-SCS)
  * [IHMC SCS integration](https://github.com/ipab-slmc/ipab-distro/wiki/IHMC-SCS-integration)
  * [IHMC and SCS FAQ](https://github.com/ipab-slmc/ipab-distro/wiki/IHMC-and-SCS-FAQ)
- * [Setup Edinburgh IHMC Bridge](https://github.com/ipab-slmc/ipab-distro/wiki/Setup-Edinburgh-IHMC-Bridge)
  * [Playing IHMC SCS Logs](https://github.com/ipab-slmc/ipab-distro/wiki/IHMC-SCS-Logs)
  * [Setting up an SCS Logger](Setting-up-an-SCS-Logger)
  * [IHMC Variables](IHMC-Variables)
