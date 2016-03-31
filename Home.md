@@ -6,7 +6,7 @@
  * [Valkyrie Hands](https://github.com/ipab-slmc/ipab-distro/wiki/Valkyrie-Hands)
  * [Valkyrie Training at NASA](Valkyrie-Training)
  * [Operating Valkyrie](Valkyrie-Operation)
- * [Calibrating Valkyrie's Joints](Calibrating-Valkyrie's-Joints)
+ * [Calibrating Valkyrie](Calibrating-Valkyrie)
  * [Debugging](Valkyrie-debugging-tools)
  * [Valkyrie Software Overview](Valkyrie-Software-Overview)
  * [Valkyrie Sensors](Valkyrie-Sensors)
