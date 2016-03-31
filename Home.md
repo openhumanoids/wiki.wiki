@@ -1,3 +1,5 @@
+This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https://github.com/openhumanoids/oh-distro) system to operate the robot. Mostly its a knowledge-base of how the robot works.
+
 ### Valkyrie
  * [Link to NASA's wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki)
  * [Link to IHMC repo](https://bitbucket.org/ihmcrobotics/ihmc-open-robotics-software)
