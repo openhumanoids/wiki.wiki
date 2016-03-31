@@ -6,7 +6,7 @@ To validate performance of the IHMC walking controller with the NASA Valkyrie in
 
 ### Tool description:
 
-This tool generates a custom footsteps plan. The user can specify:
+We developed a tool to generate repeatable footstep plans. The user can specify:
 * number of steps (Num Steps)
 * lateral gap between right and left footstep (Step Width)
 * forward distance between consecutive steps of the same foot (i.e. between two left footsteps) (Forward Step)
