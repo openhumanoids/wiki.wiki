@@ -1,4 +1,4 @@
-Director has built in video capture tools (on the right side is a movie camera):
+Director has built in video capture tools (on the right side is a movie camera icon):
 - 'Lock View Size' to 1280x720
 - hit 'Record Video Frames'
 - then convert the still images to a movie AND COMPRESSES IT!
