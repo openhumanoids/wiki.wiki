@@ -1,8 +1,6 @@
 This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https://github.com/openhumanoids/oh-distro) system to operate the robot. Mostly its a knowledge-base of how the robot works.
 
 ### Valkyrie
- * [Link to NASA's wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki)
- * [Link to IHMC repo](https://bitbucket.org/ihmcrobotics/ihmc-open-robotics-software)
  * [Creating Valkyrie Textured Meshes](Creating-Valkyrie-Textured-Meshes)
  * [Updating Valkyrie URDF to match IHMC URDF](Updating-Valkyrie-URDF-to-match-IHMC-URDF)
  * [Valkyrie Hands](Valkyrie-Hands)
@@ -14,9 +12,7 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [Workbench Instruction](Valkyrie-Workbench)
  * [Customisations for Valkyrie](Customisations-for-Valkyrie)
  * [NASA Software Customisations for Valkyrie](NASA-Software-Customisations-for-Valkyrie)
- * [Valkyrie Operation](Valkyrie-Operation)
  * [Valkyrie Walking Evaluation](Valkyrie-Walking-Evaluation)
- * [MIDI slider board](Sliderboard-BCF200)
 
 ### SCS
  * [Installing IHMC's Atlas and Valkyrie Codebase](Installing-IHMC%27s-Atlas-and-Valkyrie-Codebase)
@@ -28,6 +24,10 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [Setting up an SCS Logger](Setting-up-an-SCS-Logger)
  * [IHMC Variables](IHMC-Variables)
 
+### Links
+ * [Link to NASA's wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki)
+ * [Link to IHMC repo](https://bitbucket.org/ihmcrobotics/ihmc-open-robotics-software)
+
 ### Sensing and state estimation
  * [State-Estimation-Messaging](State-Estimation-Messaging)
  * [State-Estimation-Performance](State-Estimation-Performance)
@@ -35,7 +35,8 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [Running the multisense](Running-the-multisense)
  * [SCS Estimator](SCS-Estimator)
 
-### Testing
+### Misc
  * [Unit testing](Unit-Testing)
  * [Director](Director)
  * [Making Videos](Making-Videos)
+ * [MIDI slider board](Sliderboard-BCF200)
