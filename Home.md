@@ -6,7 +6,6 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [Creating Valkyrie Textured Meshes](Creating-Valkyrie-Textured-Meshes)
  * [Updating Valkyrie URDF to match IHMC URDF](Updating-Valkyrie-URDF-to-match-IHMC-URDF)
  * [Valkyrie Hands](Valkyrie-Hands)
- * [Valkyrie Training at NASA](Valkyrie-Training)
  * [Operating Valkyrie](Valkyrie-Operation)
  * [Calibrating Valkyrie](Calibrating-Valkyrie)
  * [Debugging](Valkyrie-debugging-tools)
