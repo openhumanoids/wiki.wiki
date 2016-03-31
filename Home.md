@@ -1,12 +1,12 @@
 ### Valkyrie
  * [Link to NASA's wiki](https://github.com/NASA-JSC-Robotics/valkyrie/wiki)
  * [Link to IHMC repo](https://bitbucket.org/ihmcrobotics/ihmc-open-robotics-software)
- * [Creating Valkyrie Textured Meshes](https://github.com/ipab-slmc/ipab-distro/wiki/Creating-Valkyrie-Textured-Meshes)
- * [Updating Valkyrie URDF to match IHMC URDF](https://github.com/ipab-slmc/ipab-distro/wiki/Updating-Valkyrie-URDF-to-match-IHMC-URDF) (out of date)
- * [Valkyrie Hands](https://github.com/ipab-slmc/ipab-distro/wiki/Valkyrie-Hands)
+ * [Creating Valkyrie Textured Meshes](Creating-Valkyrie-Textured-Meshes)
+ * [Updating Valkyrie URDF to match IHMC URDF](Updating-Valkyrie-URDF-to-match-IHMC-URDF)
+ * [Valkyrie Hands](Valkyrie-Hands)
  * [Valkyrie Training at NASA](Valkyrie-Training)
  * [Operating Valkyrie](Valkyrie-Operation)
- * [Calibrating Valkyrie's Joints](Calibrating-Valkyrie's-Joints)
+ * [Calibrating Valkyrie](Calibrating-Valkyrie)
  * [Debugging](Valkyrie-debugging-tools)
  * [Valkyrie Software Overview](Valkyrie-Software-Overview)
  * [Valkyrie Sensors](Valkyrie-Sensors)
@@ -18,13 +18,12 @@
  * [MIDI slider board](Sliderboard-BCF200)
 
 ### SCS
- * [Installing IHMC's Atlas and Valkyrie Codebase](https://github.com/ipab-slmc/ipab-distro/wiki/Installing-IHMC%27s-Atlas-and-Valkyrie-Codebase)
- * [Documentation for Valkyrie IPAB simulator in SCS](https://github.com/ipab-slmc/ipab-distro/wiki/Valkyrie-IPAB-simulator-in-SCS)
+ * [Installing IHMC's Atlas and Valkyrie Codebase](Installing-IHMC%27s-Atlas-and-Valkyrie-Codebase)
+ * [Documentation for Valkyrie IPAB simulator in SCS](Valkyrie-IPAB-simulator-in-SCS)
  * [Customized Valkyrie simulation in SCS](Valkyrie-IPAB-simulator-in-SCS)
- * [IHMC SCS integration](https://github.com/ipab-slmc/ipab-distro/wiki/IHMC-SCS-integration)
- * [IHMC and SCS FAQ](https://github.com/ipab-slmc/ipab-distro/wiki/IHMC-and-SCS-FAQ)
- * [Setup Edinburgh IHMC Bridge](https://github.com/ipab-slmc/ipab-distro/wiki/Setup-Edinburgh-IHMC-Bridge)
- * [Playing IHMC SCS Logs](https://github.com/ipab-slmc/ipab-distro/wiki/IHMC-SCS-Logs)
+ * [IHMC SCS integration](IHMC-SCS-integration)
+ * [IHMC and SCS FAQ](IHMC-and-SCS-FAQ)
+ * [Playing IHMC SCS Logs](IHMC-SCS-Logs)
  * [Setting up an SCS Logger](Setting-up-an-SCS-Logger)
  * [IHMC Variables](IHMC-Variables)
 
@@ -32,9 +31,9 @@
  * [SCS Estimator](SCS-Estimator)
 
 ### Sensing and state estimation
- * [Transforms in LCM and Designer](https://github.com/ipab-slmc/ipab-distro/wiki/Transforms)
- * [Running the multisense](https://github.com/ipab-slmc/ipab-distro/wiki/Running-the-multisense)
+ * [Transforms in LCM and Designer](Transforms)
+ * [Running the multisense](Running-the-multisense)
 
 ### Testing
- * [Unit testing](https://github.com/ipab-slmc/ipab-distro/wiki/Unit-Testing)
+ * [Unit testing](Unit-Testing)
  * [Director](Director)
