@@ -7,6 +7,7 @@ sudo apt-get install chrony
 Here are the config files that need to be put here: ``/etc/chrony/chrony.conf``
 
 For the master (robot workstation/vis):
+
 ```
 # master
 keyfile /etc/chrony/chrony.keys
@@ -32,9 +33,11 @@ allow 172.16/12
 allow 10.185
 logchange 0.5
 rtconutc
-``
+```
+
 
 For the robot (zelda and link):
+
 ```
 # not master
 keyfile /etc/chrony/chrony.keys
@@ -61,6 +64,7 @@ allow 10.185
 logchange 0.5
 rtconutc
 ```
+
 
 Chrony can be restarted after changing the config files via ``sudo /etc/init.d/chrony restart``
 
