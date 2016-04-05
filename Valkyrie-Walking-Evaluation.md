@@ -1,8 +1,10 @@
-March 2016
+April 2016
 
 ### Purpose:
 
 To validate performance of the IHMC walking controller with the NASA Valkyrie in terms of the walking speed parameters: swing speed, transfer time and step length
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/TRUdBwTk2cc/0.jpg)](http://www.youtube.com/watch?v=TRUdBwTk2cc "Example Walking Validation Experiment")
 
 ### Tool description:
 
