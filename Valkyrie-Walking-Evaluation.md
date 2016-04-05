@@ -2,7 +2,7 @@
 
 ### Purpose:
 
-To validate performance of the IHMC walking controller with the NASA Valkyrie in terms of the walking speed parameters: swing speed, transfer time and step length. April 2016
+To validate performance of the IHMC walking controller with the NASA Valkyrie in terms of the walking speed parameters: swing speed, transfer time, step length and turning angle. April 2016
 
 **Example experiments:**
 
@@ -76,7 +76,8 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
 
 ***
 
-**Conclusion:**
-**Acceptable performance with Transfer Time `0.75 s`, Swing Time `1.2 s`, length of each step `0.60 m` for 6 steps. **
+###Conclusion:
+
+****Acceptable performance with Transfer Time `0.75 s`, Swing Time `1.2 s`, length of each step `0.60 m` for 6 steps. ****
 
 However, we were pushing the robot performance in terms of walking speed so the walking gaits were not very smooth. The robot can perform smoother walking gaits with these times if step length `<0.60 m`. Note that a Swing Time 0.2 seconds longer (1.0 s --> 1.2 s) is not perceived by the audience but makes the difference for the robot (failure --> success). 
