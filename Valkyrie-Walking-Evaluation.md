@@ -14,15 +14,19 @@ To validate performance of the IHMC walking controller with the NASA Valkyrie in
 ### Tool description:
 
 We developed a tool to generate repeatable footstep plans. The user can specify:
-* number of steps (Num Steps)
-* lateral gap between right and left footstep (Step Width)
-* forward distance between consecutive steps of the same foot (i.e. between two left footsteps) (Forward Step)
+* Number of steps
+* Step Width: lateral gap between right and left footstep
+* IHMC Transfer Time: transfer time that is the lateral balance time from one leg to the other
+* IHMC Swing Time: swing time that is the time of a step forward
+* Forward Stride **(Experiment A)**
+  * forward distance between consecutive steps of the same foot
   * **This is twice the distance called "Forward step" in the Drake footstep planner**
-  * 0.6m corresponds to the heel of the leading foot being about 0.02m beyond the other foot's toe
-* transfer time that is the lateral balance time from one leg to the other (IHMC Transfer Time)
-* swing time that is the time of a step forward (IHMC Swing Time)
+  * 0.60m corresponds to the heel of the leading foot being about 0.02m beyond the other foot's toe
+* Turning Angle **For Experiment B)**
+  * Number of degrees each foot turns per step
+  * 6 steps of 15 degree turn angle results in the robot turning 90 degrees
 
-The default, maximum and minimum values have been set depending on those in ValkyrieWalkingControllerParameters.java.
+The default, maximum and minimum values of the two IHMC parameters have been set depending on those in ValkyrieWalkingControllerParameters.java.
 
 ### Using the tool:
 1. Open the procman-sheriff and start the ui from the menu bar. Note that Director should be started using the command 
@@ -39,11 +43,12 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
 **Set Up:**
  * COM height: slider 8 half way up to value 60
     * TODO: determine corresponding fixed point
- * Number of Steps: 6
+ * Number of Steps: 6 (7 for turning)
  * 3 dimensions:
     * Transfer Time (columns)
     * Swing Time (rows)
-    * Forward Step (boxes). Values taken into account: 0.35 m (default) to 0.60 m (maximum). 
+    * Forward Stride (boxes). Ranges: 0.35 m (default) to 0.60 m (maximum).
+    * Per-step turning angle (boxes). Ranges: 15 degrees to 30 degrees (or higher).
 
 **Notation:** 
  * F = Forward motion
