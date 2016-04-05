@@ -1,6 +1,6 @@
 ### Purpose:
 
-To validate performance of the IHMC walking controller with the NASA Valkyrie in terms of the walking speed parameters: swing speed, transfer time, step length and turning angle. To determine the maximum stable parameters. Simona Nobili and Maurice Fallon. April 2016
+To validate performance of the IHMC walking controller with the NASA Valkyrie in terms of the walking speed parameters: swing speed, transfer time, step length and turning angle. To determine the maximum stable parameters.
 
 **Example experiments:**
 
@@ -100,4 +100,6 @@ As you can see, the robot can turn in place with lower transfer and swing times 
 
 ###Final Conclusion
 
-The performance is excellent! The purpose of this page is to allow validation against future IHMC controller changes  and other controllers
+The performance is excellent! The purpose of this page is to allow validation against future IHMC controller changes  and other controllers.
+
+Simona Nobili and Maurice Fallon. April 2016
