@@ -55,7 +55,7 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
  * V = Validated by assumption (cell not tested)
  * X = Failure by assumption (cell not tested)
 
-### Forward and Backward Walking
+### Experiment A: Forward and Backward Walking
 
 **Notes:**
  * For each cell, I tried to find the maximum length forward step Valkyrie can perform. I increased the length from 0.35 m up to a failure.
@@ -75,7 +75,7 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
 
 However, we were pushing the robot performance in terms of walking speed so the walking gaits were not very smooth. The robot can perform smoother walking gaits with these times if step length `<0.60 m`. Note that a Swing Time 0.2 seconds longer (1.0 s --> 1.2 s) is not perceived by the audience but makes the difference for the robot (failure --> success). 
 
-### Turning in Place
+### Experiment B: Turning in Place
 
 **Notes:**
   * Increased per-step turning angle by 2 or 3 degrees from 15 degrees until failure (at about 33 or 40 degrees)
