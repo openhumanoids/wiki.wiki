@@ -73,6 +73,9 @@ iface eth0 inet static
 
 #### Modification to number of user watches to resolve the following (unexplained) issue
 
+Note the "No space left on device":
+
+```
 edbot@vis04:~ $ ui_builder 
 2016-04-05 11:57:26 ui_builder     : [INFO    ] ui_builder called with unknown args:
 2016-04-05 11:57:26 ui_builder     : [INFO    ] Style: Cleanlooks
@@ -83,7 +86,9 @@ addFile:/var/log/nasa_common_logging.log
 QInotifyFileSystemWatcherEngine::addPaths: inotify_add_watch failed: No space left on device
 QFileSystemWatcher: failed to add paths: /var/log/nasa_common_logging.log
 2016-04-05 11:57:26 ui_builder     : [INFO    ] Main window init: None
+```
 
 Make this command:
-
+```
 echo 524288 | sudo tee -a /proc/sys/fs/inotify/max_user_watches
+```
