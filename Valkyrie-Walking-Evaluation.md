@@ -10,6 +10,7 @@ To validate performance of the IHMC walking controller with the NASA Valkyrie in
 
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/ImODot55nsY/0.jpg)](http://www.youtube.com/watch?v=ImODot55nsY "Example Walking Validation Experiment (Turning)")
 
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/6cCr1B6rKwM/0.jpg)](http://www.youtube.com/watch?v=6cCr1B6rKwM "Example Walking Validation Experiment (UI Vis)")
 
 ### Tool description:
 
