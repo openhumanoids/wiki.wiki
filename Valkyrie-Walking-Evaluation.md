@@ -56,15 +56,11 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
  * V = Validated by assumption (cell not tested)
  * X = Failure by assumption (cell not tested)
 
-***
+### Forward and Backward Walking
 
 **Notes:**
  * For each cell, I tried to find the maximum length forward step Valkyrie can perform. I increased the length from 0.35 m up to a failure.
  * _Success up to_ means that Valkyrie completed a walking plan of 6 steps. However, smooth walking performances can be achieved for values below the upper threshold (< 0.60 m).   
-
-***
-
-**Results:**
 
 | Swing\Transfer |1.5 s          |1.0 s          |0.75 s         |0.5 s          |0.25 s         |
 |----------------|:--------------|:--------------|:--------------|:--------------|:--------------|
@@ -74,16 +70,31 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
 |**0.9 s**       | V | _**Success:**_<br>F up to `0.60 m`<br>B up to `0.60 m`<br>**Comments:**<br>F & B the hip shakes, the walking is not smooth and stable | _**Success:**_<br>F up to `0.45 m`<br>B up to `0.45 m`<br>_**Failure:**_<br>F `0.50 m`<br>**Comments:**<br>balance lost during hesitation on right foot swing | _**Success:**_<br>F up to `0.35 m`<br>_**Failure:**_<br>B `0.35 m`<br>**Comments:**<br>F hesitates on the second swing right leg, B loses equilibrium laterally during transfer and falls | X |
 |**0.6 s**       | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported | X | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported, it did not even move, immediate failure | X |
 
-sdfsdfsadfas sdfsdf
-
-| Swing\Transfer |1.5 s          |1.0 s          |0.75 s         |0.5 s          |0.25 s         |
-|----------------|:--------------|:--------------|:--------------|:--------------|:--------------|
-|**1.5 s**       | V | V | V | _**Comments:**_<br>Cell not tested but transfer value validated up to `0.45 m` | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Transfer time not supported |
-
-
-
-###Conclusion:
+##Conclusion:
 
 **Fastest Stable Performance:** Transfer Time `0.75 s`, Swing Time `1.2 s`, length of each step `0.60 m` for 6 steps.
 
 However, we were pushing the robot performance in terms of walking speed so the walking gaits were not very smooth. The robot can perform smoother walking gaits with these times if step length `<0.60 m`. Note that a Swing Time 0.2 seconds longer (1.0 s --> 1.2 s) is not perceived by the audience but makes the difference for the robot (failure --> success). 
+
+### Turning in Place
+
+**Notes:**
+  * Increased per-step turning angle by 2 or 3 degrees from 15 degrees until failure (at about 33 or 40 degrees)
+  * Switched between clockwise and anti-clockwise.
+  * Repeated for different cells in the table
+  * For high turning angles, needed to increase separation from our default (25cm) to 29cm as robot's shins touch and robot stands on own toes. 
+
+
+| Swing\Transfer |1.5 s          |1.0 s          |0.75 s         |0.5 s          |0.25 s         |
+|----------------|:--------------|:--------------|:--------------|:--------------|:--------------|
+|**1.5 s**       | - | - | - | - | - |
+|**1.2 s**       | - | - | - | - | - |
+|**1.0 s**       | - | 30 deg | - | - | - |
+|**0.9 s**       | - | - | 30 deg | 37 deg<br>40 deg almost succeeded, hit shins | - |
+|**0.6 s**       | - | - | 15 deg<br> very jerky, stopped experiment | - | - |
+
+##Conclusion:
+
+**Fastest Stable Performance:** Transfer Time `0.5 s`, Swing Time `0.9 s`, turning angle `37 degrees` for 6 steps. Robot can turn 180 degrees in about 11 seconds.
+
+As you can see, the robot can turn in place with lower transfer and swing times than forward walking. Faster turning as two main variables: 1) the speed of the hip yaw joint swinging in the air which very quick! 2) the pelvis yawing in double support. Some larger turn angles (~40 degrres) could have could have achieved with a wider foot separation. We did less experiments of turning
