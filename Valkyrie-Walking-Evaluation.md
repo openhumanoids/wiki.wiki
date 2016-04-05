@@ -89,9 +89,9 @@ However, we were pushing the robot performance in terms of walking speed so the 
 |----------------|:--------------|:--------------|:--------------|:--------------|:--------------|
 |**1.5 s**       | - | - | - | - | - |
 |**1.2 s**       | - | - | - | - | - |
-|**1.0 s**       | - | 30 deg | - | - | - |
-|**0.9 s**       | - | - | 30 deg | 37 deg<br>40 deg almost succeeded, hit shins | - |
-|**0.6 s**       | - | - | 15 deg<br> very jerky, stopped experiment | - | - |
+|**1.0 s**       | - | _**30 degrees**_ | - | - | - |
+|**0.9 s**       | - | - | _**30 degrees**_ | _**37 degrees**_<br>40 degrees almost <br>succeeded, hit shins | - |
+|**0.6 s**       | - | - | _**15 degrees**_<br> very jerky,<br> stopped experiment | - | - |
 
 ##Conclusion:
 
