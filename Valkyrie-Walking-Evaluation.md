@@ -21,7 +21,7 @@ We developed a tool to generate repeatable footstep plans. The user can specify:
   * forward distance between consecutive steps of the same foot
   * **This is twice the distance called "Forward step" in the Drake footstep planner**
   * 0.60m corresponds to the heel of the leading foot being about 0.02m beyond the other foot's toe
-* Turning Angle **For Experiment B)**
+* Turning Angle **(Experiment B)**
   * Number of degrees each foot turns per step
   * 6 steps of 15 degree turn angle results in the robot turning 90 degrees
 
