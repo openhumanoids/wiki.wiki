@@ -1,5 +1,3 @@
-
-
 ### Purpose:
 
 To validate performance of the IHMC walking controller with the NASA Valkyrie in terms of the walking speed parameters: swing speed, transfer time, step length and turning angle. To determine the maximum stable parameters. April 2016
@@ -99,3 +97,7 @@ However, we were pushing the robot performance in terms of walking speed so the 
 **Fastest Stable Performance:** Transfer Time `0.5 s`, Swing Time `0.9 s`, turning angle `37 degrees` for 6 steps. Robot can turn 180 degrees in about 11 seconds.
 
 As you can see, the robot can turn in place with lower transfer and swing times than forward walking. Faster turning as two main variables: 1) the speed of the hip yaw joint swinging in the air which very quick! 2) the pelvis yawing in double support. Some larger turn angles (~40 degrres) could have could have achieved with a wider foot separation. We did less experiments of turning
+
+###Final Conclusion
+
+All is good. But can it be gooder?
