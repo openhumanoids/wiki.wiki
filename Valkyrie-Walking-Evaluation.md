@@ -43,7 +43,7 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
  * 3 dimensions:
     * Transfer Time (columns)
     * Swing Time (rows)
-    * Forward Step (boxes). Values taken into account: 0.17 m (default) to 0.30 m (maximum). 
+    * Forward Step (boxes). Values taken into account: 0.35 m (default) to 0.60 m (maximum). 
 
 **Notation:** 
  * F = Forward motion
@@ -55,7 +55,7 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
 
 **Notes:**
  * For each cell, I tried to find the maximum length forward step Valkyrie can perform. I increased the length from 0.35 m up to a failure.
- * _Success up to_ means that Valkyrie completed a walking plan of 6 steps. However, smooth walking performances can be achieved for values below the upper threshold (< 0.30 m).   
+ * _Success up to_ means that Valkyrie completed a walking plan of 6 steps. However, smooth walking performances can be achieved for values below the upper threshold (< 0.60 m).   
 
 ***
 
@@ -64,12 +64,12 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
 | Swing\Transfer |1.5 s          |1.0 s          |0.75 s         |0.5 s          |0.25 s         |
 |----------------|:--------------|:--------------|:--------------|:--------------|:--------------|
 |**1.5 s**       | V | V | V | _**Comments:**_<br>Cell not tested but transfer value validated up to `0.45 m` | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Transfer time not supported |
-|**1.2 s**       | _**Success:**_<br>F up to `0.30 m`<br>B up to `0.30 m` | V | _**Success:**_<br>F up to `0.30 m`<br>B up to `0.30 m`<br> | _**Success:**_<br>F up to `0.30 m`<br>B up to `0.45 m`<br>_**Failure:**_<br>B `0.30 m`<br>**Comments:**<br>B right foot steps on the left one during swing causing failure | X |
+|**1.2 s**       | _**Success:**_<br>F up to `0.60 m`<br>B up to `0.60 m` | V | _**Success:**_<br>F up to `0.60 m`<br>B up to `0.60 m`<br> | _**Success:**_<br>F up to `0.60 m`<br>B up to `0.45 m`<br>_**Failure:**_<br>B `0.60 m`<br>**Comments:**<br>B right foot steps on the left one during swing causing failure | X |
 |**1.0 s**       | V | V | _**Success:**_<br>F up to `0.50 m`<br>B up to `0.35 m`<br>_**Failure:**_<br>B `0.45 m`<br>**Comments:**<br>F & B hesitates on the second swing right leg, B this hesitation causes a failure | _**Success:**_<br>F up to `0.35 m`<br>_**Failure:**_<br>B `0.35 m` | X |
-|**0.9 s**       | V | _**Success:**_<br>F up to `0.30 m`<br>B up to `0.30 m`<br>**Comments:**<br>F & B the hip shakes, the walking is not smooth and stable | _**Success:**_<br>F up to `0.45 m`<br>B up to `0.45 m`<br>_**Failure:**_<br>F `0.50 m`<br>**Comments:**<br>balance lost during hesitation on right foot swing | _**Success:**_<br>F up to `0.35 m`<br>_**Failure:**_<br>B `0.35 m`<br>**Comments:**<br>F hesitates on the second swing right leg, B loses equilibrium laterally during transfer and falls | X |
+|**0.9 s**       | V | _**Success:**_<br>F up to `0.60 m`<br>B up to `0.60 m`<br>**Comments:**<br>F & B the hip shakes, the walking is not smooth and stable | _**Success:**_<br>F up to `0.45 m`<br>B up to `0.45 m`<br>_**Failure:**_<br>F `0.50 m`<br>**Comments:**<br>balance lost during hesitation on right foot swing | _**Success:**_<br>F up to `0.35 m`<br>_**Failure:**_<br>B `0.35 m`<br>**Comments:**<br>F hesitates on the second swing right leg, B loses equilibrium laterally during transfer and falls | X |
 |**0.6 s**       | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported | X | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported, it did not even move, immediate failure | X |
 
 ***
 
 **Conclusion:**
-With this test we achieved acceptable performance with Transfer Time `0.75 s`, Swing Time `1.2 s`, length of each step `0.30 m` for 6 steps. However, we were pushing the robot performance in terms of walking speed so the walking gaits were not very smooth (i.e. watching it walking I could see some hesitation). The robot can perform smoother walking gaits with this timings if step length `<0.30 m`. Note that a Swing Time 0.2 seconds longer (1.0 s --> 1.2 s) is not perceived by the audience but makes the difference for the robot (failure --> success). 
+With this test we achieved acceptable performance with Transfer Time `0.75 s`, Swing Time `1.2 s`, length of each step `0.60 m` for 6 steps. However, we were pushing the robot performance in terms of walking speed so the walking gaits were not very smooth (i.e. watching it walking I could see some hesitation). The robot can perform smoother walking gaits with this timings if step length `<0.60 m`. Note that a Swing Time 0.2 seconds longer (1.0 s --> 1.2 s) is not perceived by the audience but makes the difference for the robot (failure --> success). 
