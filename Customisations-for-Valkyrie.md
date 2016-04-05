@@ -70,3 +70,20 @@ iface eth0 inet static
         gateway 10.185.0.1
         dns-nameservers 129.215.33.247 129.215.91.244
 ```
+
+#### Modification to number of user watches to resolve the following (unexplained) issue
+
+edbot@vis04:~ $ ui_builder 
+2016-04-05 11:57:26 ui_builder     : [INFO    ] ui_builder called with unknown args:
+2016-04-05 11:57:26 ui_builder     : [INFO    ] Style: Cleanlooks
+2016-04-05 11:57:26 ui_builder     : [INFO    ] setting style to: Cleanlooks
+2016-04-05 11:57:26 ui_builder     : [INFO    ] ui_file: None
+2016-04-05 11:57:26 ui_builder     : [INFO    ] parameterDicts: []
+addFile:/var/log/nasa_common_logging.log
+QInotifyFileSystemWatcherEngine::addPaths: inotify_add_watch failed: No space left on device
+QFileSystemWatcher: failed to add paths: /var/log/nasa_common_logging.log
+2016-04-05 11:57:26 ui_builder     : [INFO    ] Main window init: None
+
+Make this command:
+
+echo 524288 | sudo tee -a /proc/sys/fs/inotify/max_user_watches
