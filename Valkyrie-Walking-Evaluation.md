@@ -74,7 +74,13 @@ director -c $DRC_BASE/software/config/val_sim_scs/robot.cfg -val2 --startup $DRC
 |**0.9 s**       | V | _**Success:**_<br>F up to `0.60 m`<br>B up to `0.60 m`<br>**Comments:**<br>F & B the hip shakes, the walking is not smooth and stable | _**Success:**_<br>F up to `0.45 m`<br>B up to `0.45 m`<br>_**Failure:**_<br>F `0.50 m`<br>**Comments:**<br>balance lost during hesitation on right foot swing | _**Success:**_<br>F up to `0.35 m`<br>_**Failure:**_<br>B `0.35 m`<br>**Comments:**<br>F hesitates on the second swing right leg, B loses equilibrium laterally during transfer and falls | X |
 |**0.6 s**       | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported | X | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Swing time not supported, it did not even move, immediate failure | X |
 
-***
+sdfsdfsadfas sdfsdf
+
+| Swing\Transfer |1.5 s          |1.0 s          |0.75 s         |0.5 s          |0.25 s         |
+|----------------|:--------------|:--------------|:--------------|:--------------|:--------------|
+|**1.5 s**       | V | V | V | _**Comments:**_<br>Cell not tested but transfer value validated up to `0.45 m` | _**Failure:**_<br>F `0.35 m`<br>B `0.35 m`<br>**Comments:** Transfer time not supported |
+
+
 
 ###Conclusion:
 
