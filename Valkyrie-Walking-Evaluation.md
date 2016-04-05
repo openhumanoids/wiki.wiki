@@ -4,7 +4,12 @@ April 2016
 
 To validate performance of the IHMC walking controller with the NASA Valkyrie in terms of the walking speed parameters: swing speed, transfer time and step length
 
+Example Walking Validation Experiment:
+
 [![IMAGE ALT TEXT](http://img.youtube.com/vi/TRUdBwTk2cc/0.jpg)](http://www.youtube.com/watch?v=TRUdBwTk2cc "Example Walking Validation Experiment")
+
+[![IMAGE ALT TEXT](http://img.youtube.com/vi/ImODot55nsY/0.jpg)](http://www.youtube.com/watch?v=ImODot55nsY "Example Walking Validation Experiment (Turning)")
+
 
 ### Tool description:
 
