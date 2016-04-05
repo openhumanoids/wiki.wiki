@@ -22,9 +22,10 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 1. <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd>. Controller manager manages ROS control components.
 1. <kbd>[Logic Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>, this also loads the actuator coefficients and can hence take a little time (wait for the log message to appear). **Light turns green**
 1. <kbd>[Start IHMC Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>
-   * **If you want to run the neck controller (IN DEVELOPMENT):** ssh into to link
+   * **If you want to run the neck controller - order: Neck, Hand, IHMC:** ssh into to link
    * sudo service valkyrie_lcm_distro_bot_lcm_tunnel start
    * roslaunch valkyrie_translator NeckControl.launch
+   * roslaunch valkyrie_translator HandControl.launch
    * from vis04: bot-lcm-tunnel $VAL_LINK_IP -s "DESIRED_NECK_ANGLES"
 1. Add the Robot Status tab by going to <kbd>File</kbd>=><kbd>Add Tab</kbd> and load the robot status file. This has to be done after becoming a robot!
 1. Turn on the wireless E-Stop by flipping its power switch (lights should be all green).
