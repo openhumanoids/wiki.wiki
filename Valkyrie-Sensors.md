@@ -38,3 +38,17 @@ https://bitbucket.org/crl/multisense_ros/issues/15/stereo-resolution-cannot-be-s
 
 
 Most of this content is from a phone call with Chris Osterwood in Dec 2015
+
+
+==================================================
+
+Debugging raw measurements from the ankle encoders:
+
+> To do the encoder check you will need to add topics to the schedule.
+> To do this go to ~/val_indigo/nasa_val_config/nasa_val_config_files/robonet_schedules/main.yaml. 
+> There you will see a list of joints.
+> Find where it says left_leg: and then go down to where it says ankle/left_actuator:
+> Then go over to the list of tags:
+> Inside the [] you will need to add CCNTRL_DEV to the comma separated list.
+> I would probably do the same for the right_actuator as well. Then, catkin_make install.
+> When you reload the schedule (aka be_a_robot) the incoder raw counts will be there. To check that the encoder is not skipping any counts you will need to find the topic IncEnc_IdxAng_Raw. If you move the actuator from point A to point B and then back to Point A this number should be the same. Please remember to remove the CCNTRL_DEV from the schedule (main.yaml) when you are done.
