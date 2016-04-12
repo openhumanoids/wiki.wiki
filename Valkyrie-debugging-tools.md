@@ -54,3 +54,49 @@ The *.mat file will contain all the Yo variables. To easily plot various values:
  1. use the Yo variable search tool in the LogVisualizer to find the variable.
  1. Right click on the variable in the results section and ```Copy full name to clipboard```.
  1. Paste this name into matlab, since the full name matches the structure of the matlab, you can use it for plotting (e.g. ```root.valkyrie.robotTime```).
+
+# Estimating usage from SMT logs
+
+The following script will inspect SMT logs and print a text file with date, number of hours between the beginning of the first run in the morning and the end of last run of the day, and total runtime on that day.
+
+```Python
+#!/usr/bin/python
+# Dependencies:
+# sudo apt-get install h5py cifs-utils
+
+# Mount the smt_logs directory from the NAS before running the script:
+# sudo mkdir /media/data
+# sudo mount -t cifs //val-log-uoe.local/smt_logs /media/data
+
+import os
+import h5py
+import datetime
+
+mypath="/media/data"
+onlyfiles = [os.path.join(mypath, f) for f in os.listdir(mypath) if f[-5:]=='.hdf5' and os.path.isfile(os.path.join(mypath, f))]
+
+usage={}
+
+tt=0.0
+for fn in onlyfiles:
+  f = h5py.File(fn, "r")
+  t1=f['/trunk/left_actuator/Proc_HeartBeat'][-1][0]
+  t0=f['/trunk/left_actuator/Proc_HeartBeat'][0][0]
+  if t0>t1:
+    continue
+  tt+=t1-t0
+  date=datetime.datetime.fromtimestamp(f['/trunk/left_actuator/Proc_HeartBeat'][-1][0])
+  dstr="%04d_%02d_%02d" % (date.year,date.month,date.day)
+  if usage.has_key(dstr):
+    usage[dstr]=(min(usage[dstr][0],t0),max(usage[dstr][1],t1),usage[dstr][2]+t1-t0)
+  else:
+    usage[dstr]=(t0,t1, t1-t0)
+
+
+ff=open("usage.txt","w")
+for key,val in sorted(usage.items()):
+  ff.write(key+" "+`(val[1]-val[0])/3600`+" "+`val[2]/3600`+"\n")
+ff.close()
+
+print `tt/3600`+"h of logged runtime"
+```
