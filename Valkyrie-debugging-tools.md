@@ -14,7 +14,7 @@ The SMT topics contain low level data, like joint torques. To get this data into
  1. Open the HDF file in the ```hdfviewer```.
  1. Navigate to individual topics on double click on them. This will open the data table for the topic.
  1. Click on ```Table``` -> ```Export data to text file```.
- 1
+ 1. You can selectively log topics: ``smtlogger --regex .*JointTorque_Des_Nm``
 
 # IHMC tools
 IHMC uses a register of global variables called Yo variables. These can be queried, edited, and plotted at runtime. The bottom left corner of the ValkyrieRemoteVisualiser or a simulator window has a search bar. You can search for any Yo variable that has been created in the code. The search is case-insensitive and accepts wildcards. You can then: edit the variable directly in the search results, drag-and-drop the variable onto a plot area (next to the search box), or drag-and-drop a Yo variable onto the panel below the plotting area to edit it later.
