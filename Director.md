@@ -20,3 +20,9 @@ t3.PreMultiply()
 t3.Concatenate(t2)
 vis.showFrame(t3,'t3')
 ```
+
+### Config in Director
+
+By the way, I figured out that if you use quotes to specify an empty cfg filename then Director correctly waits for the PARAM_UPDATE lcm message to get bot param settings from a log instead of reading from a file. This is required in order to get the correct config when replaying logs from the DRC finals era.
+
+director --atlas_v5 -c ""
