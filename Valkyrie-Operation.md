@@ -19,15 +19,17 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 ### Booting and Calibrating (Software-side)
 1. Start the [UI-Builder](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ui_builder.png): ```ui_builder &``` and load the ``mission_control_val_[UNIT].uic`` (for Edinburgh: ``mission_control_val_D.uic``) configuration file via the <kbd>file</kbd>=><kbd>add tab(s)(config file)</kbd> dialog. **Light will be rainbow or red**
 1. If you've rebooted the operator workstation or no log messages show up after starting UI-Builder, close UI-Builder and set the inotify_watch_handles via ``~/set_inotify_handles.sh``
+1. Start the LCM tunnels:
+  1. on link: ``bot-lcm-tunnel``
+  1. on zelda: ``bot-lcm-tunnel 10.185.0.40 -s "DESIRED_NECK_ANGLES|DESIRED_HAND_ANGLES|DESIRED_FOREARM_ANGLES|PMD_ORDERS2|PMD_INFO2"``
+  1. on zelda: ``bot-lcm-tunnel -p 1234``
+  1. on vis: ``bot-lcm-tunnel 10.185.0.41:1234 -s "DESIRED_NECK_ANGLES|DESIRED_HAND_ANGLES|DESIRED_FOREARM_ANGLES|MULTISENSE_COMMAND|PMD_ORDERS2"``
 1. <kbd>[Be A Robot](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickBeARobot.png)</kbd>. This will start the communication channels to the operator workstation. Only click on <kbd>Stop Being A Robot</kbd> when done with all experiments as it will shut everything down. **Light turns light purple**
 1. <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd>. Controller manager manages ROS control components. - If intending to start the neck or hand controller, do not use UI-Builder to start Controller Manager. Instead, ssh into link and run ``controller_manager_D``
 1. <kbd>[Logic Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>, this also loads the actuator coefficients and can hence take a little time (wait for the log message to appear). **Light turns green**
 1. <kbd>[Start IHMC Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>
-   * **If you want to run the neck controller - order: Neck, Hand, IHMC:** ssh into to link for each of the following commands:
-   * ``bot-lcm-tunnel``
-   * ``roslaunch valkyrie_translator NeckControl.launch``
-   * ``roslaunch valkyrie_translator HandControl.launch``
-   * on vis04: ``bot-lcm-tunnel $VAL_LINK_IP -s "DESIRED_NECK_ANGLES"``
+   * **If you want to run any of our controller - Neck, Hand, Forearm - you can use the 7.control group in runval**
+   * **You _need_ to start JointStatePublisher as the bare minimum**
 1. Add the Robot Status tab by going to <kbd>File</kbd>=><kbd>Add Tab</kbd> and load the robot status file. This has to be done after becoming a robot!
 1. Turn on the wireless E-Stop by flipping its power switch (lights should be all green).
 1. Clear faults/E-Stop in ui_builder.
