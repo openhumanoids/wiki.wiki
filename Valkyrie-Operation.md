@@ -58,9 +58,11 @@ Now we turn our attention to Eclipse to start SCS.
 1. **Slowly** transition between the standing/init and the whole body controller by ramping up slider 7
 
 ### Enabling ROS communications
-1. SSH into Zelda, e.g. for Unit D (Edinburgh): ```ssh -YC zelda```
+1. To enable IHMC ROS communication, start the 1.ihmc_ros_network_bridge process under 1.ros_bridge in procman
+
+~~1. SSH into Zelda, e.g. for Unit D (Edinburgh): ```ssh -YC zelda```
 1. ```cd valkyrie```
-1. ```./runROSNetworkProcessor.sh```
+1. ```./runROSNetworkProcessor.sh```~~
 
 ### Shutdown
 1. Click <kbd>[Stop Being A Robot](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd> in the ui_builder interface, then catch the robot with the lift - do not lift it up before pressing this button or else it will go wild
