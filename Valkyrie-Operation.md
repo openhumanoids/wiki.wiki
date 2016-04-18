@@ -28,6 +28,7 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 1. <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd>. Controller manager manages ROS control components. - If intending to start the neck or hand controller, do not use UI-Builder to start Controller Manager. Instead, ssh into link and run ``controller_manager_D``
 1. <kbd>[Logic Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>, this also loads the actuator coefficients and can hence take a little time (wait for the log message to appear). **Light turns green**
 1. <kbd>[Start IHMC Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>
+   * The final message when starting, reported in the controller manager is "Accepted client..."
    * **If you want to run any of our controller - Neck, Hand, Forearm - you can use the 7.control group in runval**
    * **You _need_ to start JointStatePublisher as the bare minimum**
 1. Add the Robot Status tab by going to <kbd>File</kbd>=><kbd>Add Tab</kbd> and load the robot status file. This has to be done after becoming a robot!
