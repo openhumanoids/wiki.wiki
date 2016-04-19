@@ -1,3 +1,9 @@
 * estimatedIMUDriftYawRateFiltered does hold the bias estimate.
 * isIMUDriftYawRateEstimated => lets you know if the drift is currently being estimated
 * isIMUDriftCompensationActivated => lets you know if the bias is being removed from the IMU measurement.
+
+
+* 5 rpm (preferred OH rate)
+  * 0.0833333333 rev per sec
+  * 30	deg per sec
+  * 0.5236666667 rad per sec (corresponds to IHMC variable desiredLidarVelocity)
