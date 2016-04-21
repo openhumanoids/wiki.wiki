@@ -130,4 +130,6 @@ iface p2p1 inet static
         mtu             7200
 ```
 Ros utility to change the IP of the multisense on the robot:
-`rosrun multisense_lib ChangeIpUtility -a 10.185.0.42 -A 10.66.171.42 -G 10.66.171.1 -N 255.255.255.0`
+```
+rosrun multisense_lib ChangeIpUtility -a 10.185.0.42 -A 10.66.171.42 -G 10.66.171.1 -N 255.255.255.0
+```
