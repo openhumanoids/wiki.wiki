@@ -1,4 +1,4 @@
-https://raw.githubusercontent.com/wiki/openhumanoids/wiki/images/mounting-racks/pic1.jpg
+![State Estimation Mode 1](images/mounting-racks/pic1.jpg)
 https://raw.githubusercontent.com/wiki/openhumanoids/wiki/images/mounting-racks/pic2.jpg
 https://raw.githubusercontent.com/wiki/openhumanoids/wiki/images/mounting-racks/pic3.jpg
 https://raw.githubusercontent.com/wiki/openhumanoids/wiki/images/mounting-racks/pic4.jpg
