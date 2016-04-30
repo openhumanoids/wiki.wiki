@@ -1,10 +1,18 @@
-The messaging for state estimation with Valkyrie can remain largely the same as for the Atlas. These are the final signal names and types:
+The messaging for state estimation with Valkyrie has remained largely the same as for the Atlas. 
+
+Sensor Signals - all from JointStatePublisher:
 * CORE_ROBOT_STATE: bot_core::joint_states_t
 * IMU_*: bot_core::ins_t
 * FORCE_TORQUE: bot_core::six_axis_force_torque_array_t
 * VAL_COMMAND_FEEDBACK: bot_core::joint_angles_t
 * ROBOT_COMMAND: currently bot_core::atlas_command_t, TBD as controller comes online
 * POSE_BODY_ALT: not used, from IHMC - if its running.
+
+State Estimation (Pronto) produces:
+* POSE_BODY
+
+State Sync combines CRS, POSE_BODY, MULTISENSE_STATE, FORCE_TORQUE into:
+* EST_ROBOT_STATE
 
 ## Details about Valkyrie State Estimation
 - Raw signals are at 500Hz
