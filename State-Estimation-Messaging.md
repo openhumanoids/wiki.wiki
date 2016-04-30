@@ -1,3 +1,17 @@
+These are the final signal names and types:
+* CORE_ROBOT_STATE: bot_core::joint_states_t
+* IMU_*: bot_core::ins_t
+* FORCE_TORQUE: bot_core::six_axis_force_torque_array_t
+* VAL_COMMAND_FEEDBACK: bot_core::joint_angles_t
+* ROBOT_COMMAND: currently bot_core::atlas_command_t, TBD as controller comes online
+
+## Details about Valkyrie State Estimation
+- Raw signals are at 500Hz
+  - Pronto is setup to run at 250Hz. But EST_ROBOT_STATE is output at 500Hz (triggered off of CORE_ROBOT_STATE)
+  - TODO: determine if some signals are truely at 500Hz or simply duplicated
+
+
+
 The messaging for state estimation with Valkyrie can remain largely the same as for the Atlas
 
 
@@ -23,12 +37,3 @@ This mode is really only for running off of logs. It uses the same signals expos
 
 This is the target for Valkyrie. 
 ![State Estimation Mode 4](images/se_mode_4.png)
-
-
-**Update 19 Jan 2016**
-These are the final signal names and types:
-* VAL_CORE_ROBOT_STATE: drc::joint_states_t
-* VAL_IMU_*: drc::ins_t (was mav::ins_t)
-* VAL_FORCE_TORQUE: drc::six_axis_force_torque_array_t
-* VAL_COMMAND_FEEDBACK: drc::joint_angles_t
-* ROBOT_COMMAND: currently drc::atlas_command_t, TBD as controller comes online
