@@ -1,4 +1,4 @@
-These are the final signal names and types:
+The messaging for state estimation with Valkyrie can remain largely the same as for the Atlas. These are the final signal names and types:
 * CORE_ROBOT_STATE: bot_core::joint_states_t
 * IMU_*: bot_core::ins_t
 * FORCE_TORQUE: bot_core::six_axis_force_torque_array_t
@@ -11,8 +11,7 @@ These are the final signal names and types:
   - TODO: determine if some signals are truely at 500Hz or simply duplicated
 
 
-
-The messaging for state estimation with Valkyrie can remain largely the same as for the Atlas
+## Messaging In Previous Modes (Jan 2016)
 
 
 ### Mode 1:
