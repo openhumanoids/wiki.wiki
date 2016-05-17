@@ -13,6 +13,7 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [Customisations for Valkyrie](Customisations-for-Valkyrie)
  * [NASA Software Customisations for Valkyrie](NASA-Software-Customisations-for-Valkyrie)
  * [Valkyrie Walking Evaluation](Valkyrie-Walking-Evaluation)
+ * [Hand repair and maintenance](Hand-repair-and-maintenance)
 
 ### SCS
  * [Installing IHMC's Atlas and Valkyrie Codebase](Installing-IHMC%27s-Atlas-and-Valkyrie-Codebase)
