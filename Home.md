@@ -35,6 +35,7 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [Transforms in LCM and Designer](Transforms)
  * [Running the multisense](Running-the-multisense)
  * [SCS Estimator](SCS-Estimator)
+ * [Retrieving-the-Multisense-SL-Calibration](Retrieving-the-Multisense-SL-Calibration)
 
 ### Misc
  * [Unit testing](Unit-Testing)
