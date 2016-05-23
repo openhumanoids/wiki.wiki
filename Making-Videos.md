@@ -10,14 +10,21 @@ The NAS is locally mounted at ```/media/bignas```.
  1. Connect the camera to a display screen using an HDMI cable. The screen has to be able display 1080p video format (Currently only the large TV on the stand can do this).
  1. Turn on the camera.
  1. Adjust the focus and zoom using the controls on the lens (see the picture above). Use the HDMI monitor to display the focused areas. Sharp edges will be highlighted with green. High brightness areas will have animated zebra overlay over them. See the picure below.
- 1. (optional) You may disconnect the monitor screen now. The setting will be preserved until the camera is switched off.
+ 1. (Optional) You may disconnect the monitor screen now. The setting will be preserved until the camera is switched off.
+ * (Optional) You may use the HDMI Blackmagic capture card as a monitor device. Connect the camera HDMI output to the corresponding capture card input and set the capture format 1080p at 60Hz.
 
 
 ![](http://terminator.robots.inf.ed.ac.uk/public/valkyrie/guides/BlackmagicMicroStudio4Kmonitor.jpg)
 
 **Recording video logs:**
  1. Start the bot-procman-sheriff with the following config file ```$DRC_BASE/software/config/video_capture/video_capture_edi.pmd```.
- 1. 
+ 1. Start the script called ```start```. This will start the server, the logger, and the camera driver.
+ * (Optional) To manually start stop the logger, only start the ```capture_driver_SDI``` and ```server```. Then run the ```logger``` when you want to start logging.
+ * (Optional) To see the camera feed, start the ```live_player``` from the ``review``` group.
+
+If there is no video feed, check the driver first. If the driver prints the ``` No input signal detected```, check that the camera is on and connected to the right port. Check video format settings used when starting the capture driver. Defaults = ```-d 0 -m -1 -p 0 -q 90 -l DECKLINK_VIDEO_CAPTURE```.
+
+The manual for the camera can be downloaded [here](http://documents.blackmagicdesign.com/CinemaCamera/20150921-940879/Blackmagic_Studio_Camera_Manual.pdf). There is also a printed copy in the top left drawer in the grey cabinets. 
 
 ### Recording the Visualization Window
 
