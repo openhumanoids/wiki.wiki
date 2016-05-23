@@ -1,3 +1,24 @@
+### Logging videos using Blackmagic Micro Studio 4K
+The video logger is set up on the secondary control station (Gondolin). This machine is in the same community as Vis04 and they are physically connected via a secondary NIC. This allows the video logs to be in sync with the robot but use a separate NIC to store the data directly onto the NAS via the network.
+
+The NAS is locally mounted at ```/media/bignas```.
+
+![](http://terminator.robots.inf.ed.ac.uk/public/valkyrie/guides/BlackmagicMicroStudio4Kconnection.jpg)
+
+**Before you start recording videos:**
+ 1. Plug the camera into power (see picture above). They camera can stay plugged in all the time.
+ 1. Connect the camera to a display screen using an HDMI cable. The screen has to be able display 1080p video format (Currently only the large TV on the stand can do this).
+ 1. Turn on the camera.
+ 1. Adjust the focus and zoom using the controls on the lens (see the picture above). Use the HDMI monitor to display the focused areas. Sharp edges will be highlighted with green. High brightness areas will have animated zebra overlay over them. See the picure below.
+ 1. (optional) You may disconnect the monitor screen now. The setting will be preserved until the camera is switched off.
+
+
+![](http://terminator.robots.inf.ed.ac.uk/public/valkyrie/guides/BlackmagicMicroStudio4Kmonitor.jpg)
+
+**Recording video logs:**
+ 1. Start the bot-procman-sheriff with the following config file ```$DRC_BASE/software/config/video_capture/video_capture_edi.pmd```.
+ 1. 
+
 ### Recording the Visualization Window
 
 Director has built in video capture tools (on the right side is a movie camera icon):
