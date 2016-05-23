@@ -13,6 +13,8 @@ The NAS is locally mounted at ```/media/bignas```.
  1. (Optional) You may disconnect the monitor screen now. The setting will be preserved until the camera is switched off.
  * (Optional) You may use the HDMI Blackmagic capture card as a monitor device. Connect the camera HDMI output to the corresponding capture card input and set the capture format 1080p at 60Hz.
 
+The gain, exposure and white balance have been set to produce good results in our lab. These settings are persistent. Consult the manual if you need to change these settings.
+The manual for the camera can be downloaded [here](http://documents.blackmagicdesign.com/CinemaCamera/20150921-940879/Blackmagic_Studio_Camera_Manual.pdf). There is also a printed copy in the top left drawer in the grey cabinets. 
 
 ![](http://terminator.robots.inf.ed.ac.uk/public/valkyrie/guides/BlackmagicMicroStudio4Kmonitor.jpg)
 
@@ -25,8 +27,6 @@ The NAS is locally mounted at ```/media/bignas```.
 If there is no video feed, check the driver first. If the driver prints the ``` No input signal detected```, check that the camera is on and connected to the right port. Check video format settings used when starting the capture driver. Defaults = ```-d 0 -m -1 -p 0 -q 90 -l DECKLINK_VIDEO_CAPTURE```.
 
 The video logs will be stored in ```/media/bignas/raw/video/```.
-
-The manual for the camera can be downloaded [here](http://documents.blackmagicdesign.com/CinemaCamera/20150921-940879/Blackmagic_Studio_Camera_Manual.pdf). There is also a printed copy in the top left drawer in the grey cabinets. 
 
 ### Recording the Visualization Window
 
