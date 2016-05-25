@@ -14,7 +14,7 @@ Expected behaviour:
 - when standing still for long periods of time the orientation will not drift as it is constantly corrected and the yaw bias estimated. 
 - when walking this bias is used to avoid significant drift. BUT no bias updates are made and the yaw to drift slowly
 - Val's performance is likely to be worse than for Atlas but we've been able to estimate rotation with 1-2 degrees drift over a 7 min log with lots of walking (about 75 steps).
-- Proper bias estimation of Valkyrie at the start of an experiment is very important i.e. the robot needs to be fully stationary at launch or for about 1 minute after that.
+- Proper bias estimation of Valkyrie at the start of an experiment is very important i.e. the robot needs to be fully stationary at the moment of launch to get a good initial estimate. (Or for about 1 minute after that to dynamically estimate bias).
 
 
 # IHMC Estimation
