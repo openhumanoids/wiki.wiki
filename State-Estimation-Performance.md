@@ -2,7 +2,13 @@ This is for Valkyrie
 
 # Pronto
 
+### Force Torque 
+
+The sensor is an [ATI mini 58](http://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini58). After experimental analysis, I see that the forces drift over time. This seems to be about 0.04 N/second and the effect is for there to be less force on the foot. 50N drift would occur in 20mins. (IHMC use a 50N contact classifier)
+
 ### Yaw Bias Estimation or Yaw drift rejection
+
+An example yaw bias was -0.0008 rad/sec. It seemed to be linear in the 
 
 Estimates the yaw rate bias in two ways:
 - making a pelvis yaw measurement when standing (which causes the estimator to learn the bias indirectly). This was used with Atlas. (I realised a bug which was breaking this before)
