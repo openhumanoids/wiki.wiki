@@ -1,6 +1,23 @@
 This is for Valkyrie
 
-### IHMC Estimation
+# Pronto
+
+### Yaw Bias Estimation or Yaw drift rejection
+
+Estimates the yaw rate bias in two ways:
+- making a pelvis yaw measurement when standing (which causes the estimator to learn the bias indirectly). This was used with Atlas. (I realised a bug which was breaking this before)
+- directly calculating the bias as any non-zero rotation rate when standing and adding that as a Kalman filter measurement.
+
+Both approaches work. I'd like to prefer the latter but the former has more testing on Atlas.
+
+Expected behaviour:
+- when standing still for long periods of time the orientation will not drift as it is constantly corrected and the yaw bias estimated. 
+- when walking this bias is used to avoid significant drift. BUT no bias updates are made and the yaw to drift slowly
+- Val's performance is likely to be worse than for Atlas but we've been able to estimate rotation with 1-2 degrees drift over a 7 min log with lots of walking (about 75 steps).
+- Proper bias estimation of Valkyrie at the start of an experiment is very important i.e. the robot needs to be fully stationary at launch or for about 1 minute after that.
+
+
+# IHMC Estimation
 #### Yaw Rate Bias
 - example bias estimation when standing still: -0.0008-0.001 rad/sec
 - is quite stable when the robot is standing still (no drift and variance of +/-0.5 degrees)
