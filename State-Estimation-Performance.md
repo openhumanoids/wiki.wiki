@@ -4,8 +4,9 @@ This is for Valkyrie
 
 ### Force Torque 
 
-The sensor is an [ATI mini 58](http://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini58). After experimental analysis, I see that the forces drift over time. This seems to be about 0.04 N/second and the effect is for there to be less force on the foot. 50N drift would occur in 20mins. (IHMC uses a 50N contact classifier)
+The sensor is an [ATI mini 58](http://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini58). After experimental analysis, I see that the z-axis force drifts over time. This seems to be about 0.04 N/second and the effect is for there to be less force on the foot. 50N drift would occur in 20mins. (IHMC uses a 50N contact classifier)
 
+Example of z-axis Force. The clusters of points are when the foot is not in contact and the sensor reading has settled. This shows about 0.04 N/sec drift
 ![State Estimation Mode 1](images/demo_of_force_torque_drift_while_walking_walking3.png)
 
 ### Yaw Bias Estimation or Yaw drift rejection
