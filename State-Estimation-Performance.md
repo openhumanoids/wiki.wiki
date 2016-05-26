@@ -14,8 +14,8 @@ In the last couple of days:
 1. the contact detector has been tuned such that forward/backward drift seems to be minimised. (this assumes properly tared FORCE_TORQUE signals).
 
 The high level summary is in these videos:
-[Video showing little drift relative to a fixed point cloud](https://www.dropbox.com/s/mvzsvxqqekypqr7/pronto-ready-to-go.mp4?dl=0)
-[Video showing Vicon versus Pronto showing smooth continuous motion](https://www.dropbox.com/s/kz6uoat9zdxr368/pronto-ready-to-go-frames-short-frame-pronto-long-frame-vicon.mp4?dl=0)
+* [Video showing little drift relative to a fixed point cloud](https://www.dropbox.com/s/mvzsvxqqekypqr7/pronto-ready-to-go.mp4?dl=0)
+* [Video showing Vicon versus Pronto showing smooth continuous motion](https://www.dropbox.com/s/kz6uoat9zdxr368/pronto-ready-to-go-frames-short-frame-pronto-long-frame-vicon.mp4?dl=0)
 
 Some of my analysis is on my desktop at work. Here are some points:
 
