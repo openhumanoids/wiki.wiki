@@ -9,7 +9,6 @@ This is for Valkyrie
 
 In the last couple of days:
 
-1. The spring/torque deflection model (from IHMC) works properly and has been verified to agree closely with IHMC's implementation
 1. we've got the yaw drift correction working well on the logs with Vicon we took here in Edinburgh
 1. the contact detector has been tuned such that forward/backward drift seems to be minimised. (this assumes properly tared FORCE_TORQUE signals).
 
@@ -17,7 +16,8 @@ The high level summary is in these videos:
 * [Video showing little drift relative to a fixed point cloud](https://www.dropbox.com/s/mvzsvxqqekypqr7/pronto-ready-to-go.mp4?dl=0)
 * [Video showing Vicon versus Pronto showing smooth continuous motion](https://www.dropbox.com/s/kz6uoat9zdxr368/pronto-ready-to-go-frames-short-frame-pronto-long-frame-vicon.mp4?dl=0)
 
-Some of my analysis is on my desktop at work. Here are some points:
+### The spring/torque deflection model
+Model from IHMC works properly and has been verified to agree closely with IHMC's implementation
 
 **On # 1:** 
 This plot shows the torque/spring adjustment method. 
