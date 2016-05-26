@@ -10,6 +10,8 @@ This is for Valkyrie
 
 The IMU signals seem to be made available to us at 166Hz - with the signals republished 3 times to achieve the nominal 500Hz. I've seen this with MIT and Edinburgh LCM logs. I want to get to the bottom of this but it doesn't seem to be a limiting factor. NASA believed that this signal is at 250Hz
 
+All robots have the Microstrain 3dm-gx3-15. (Edinburgh briefly has the 25 model)
+
 ### Force Torque 
 
 The sensor is an [ATI mini 58](http://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini58). After experimental analysis, I see that the z-axis force drifts over time. This seems to be about 0.04 N/second and the effect is for there to be less force on the foot. 50N drift would occur in 20mins. (IHMC uses a 50N contact classifier)
@@ -46,9 +48,9 @@ The joint position is almost stationary according to the (quantised) encoder val
 
 ### Yaw Bias Estimation or Yaw drift rejection
 
-An example yaw bias was -0.0008 rad/sec. It seemed to be linear in the 
+An example yaw bias was -0.0008 rad/sec. It seemed to be linear with time but needs more study. 
 
-Estimates the yaw rate bias in two ways:
+Pronto Estimates the yaw rate bias in two ways:
 - making a pelvis yaw measurement when standing (which causes the estimator to learn the bias indirectly). This was used with Atlas. (I realised a bug which was breaking this before)
 - directly calculating the bias as any non-zero rotation rate when standing and adding that as a Kalman filter measurement.
 
