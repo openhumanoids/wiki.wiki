@@ -42,7 +42,7 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
     3. Initialize missing rotors manually (or try first Initializing Motor Rotors button)
     4. Servo Robot   
 
-### Starting SCS and the Whole Body Controller
+### Starting SCS and the Remote Visualizer
 Now we turn our attention to Eclipse to start SCS.
 
 1. Start the Remote Visualizer
