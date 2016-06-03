@@ -48,6 +48,8 @@ to walk more quickly:
   * nvidia 980 graphics card recommended
 * The simulation speed can be increased by changing the value set for 'getSimulateDT()' in each of the robot model Java files (Warning, high values will crash the simulation).
 * To have the walking controller plot in the SCS GUI track a particular variable (and use it to center the graph visualisations), pass the variable name (e.g. "Center Of Mass") as an additional third parameter to VisualizerUtils.createOverheadPlotter() in DRCSimulationFactory.java
+  * For example for LogVisualizer change line 144 to be:
+  * plotter = VisualizerUtils.createOverheadPlotter(scs, showOverheadView, "Center of Mass", yoGraphicsListRegistry);
 
 ### Run time fixes
 - **Dealing with 'out of memory' and Java heap space problems**  
