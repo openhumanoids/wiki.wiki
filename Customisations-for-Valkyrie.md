@@ -1,5 +1,39 @@
 The following are customisations of the link, zelda and vis machines ontop of Ubuntu 14.04 installation
 
+### Changes during Installation
+
+to install nasa_val_system_config_vis04 network settings needed to be changed:
+- filled in the hosts lists with link/zelda/ABCD ips
+- remove ROS_IPs from bashrc files and set from NASA scripts
+
+Getting NASA code:
+- download python-pyqtgraph_########.deb , nasa-val-system-vis.deb
+- from valkyrie wiki, get valkyrie code, download packages first
+- (eventually install from deb build server0)
+
+disable NM from using eth0 (with its mac address) in /etc/NetworkManager/NetworkManager.conf
+* [keyfile]
+* unmanaged-devices=mac:<mac-address-here>
+
+install python package
+
+install nasa-val-.....
+
+/etc/network/interfaces should contain references to:
+* iface eth0 inet static
+* this manually sets up the eth0 interface without using NetworkManager
+
+this also required using edinburgh specific dns gateways 
+- default (129.215.91.250) was not used
+- dns server settings for edinburgh used instead
+
+insert into bash:
+- A few helpers for using git
+- bash_nasa_val which sets NASA's setup.
+- ROS_PACKAGE_PATH is set from this
+- TODO: to source edinburgh stuff:
+- append an 03_edinburgh into ~/.bash_nasa_val.d
+
 ####SSH Login without password
 http://www.linuxproblem.org/art_9.html
 
