@@ -93,7 +93,7 @@ Make this command:
 echo 524288 | sudo tee -a /proc/sys/fs/inotify/max_user_watches
 ```
 
-### Content of Zelda etc network interfaces file for multisense operation
+### Content of Zelda etc network interfaces file to directly connect Multisense
 
 ```
 # This file describes the network interfaces available on your system
@@ -133,3 +133,13 @@ Ros utility to change the IP of the multisense on the robot:
 ```
 rosrun multisense_lib ChangeIpUtility -a 10.185.0.42 -A 10.66.171.42 -G 10.66.171.1 -N 255.255.255.0
 ```
+
+### Commands to change IP addresses of Multisense (May 2016)
+
+This was carried out on the gondalin desktop with the Valkyrie multisense.
+
+* rosrun multisense_lib ChangeIpUtility -a 10.185.0.42 -A 10.66.171.42 -G 10.66.171.1 -N 255.255.255.0
+* NEW address: 10.66.171.42
+* NEW gateway: 10.66.171.1
+* NEW netmask: 255.255.255.0
+* directly after that we could ping 10.185.0.42. Rebooted and switched desktop to 10.66.171.XX and could ping the robot multisense at 10.66.171.42
