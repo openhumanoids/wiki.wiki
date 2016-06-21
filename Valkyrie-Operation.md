@@ -25,7 +25,7 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
   1. on zelda: ``bot-lcm-tunnel -p 1234``
   1. on vis: ``bot-lcm-tunnel 10.185.0.41:1234 -s "DESIRED_NECK_ANGLES|DESIRED_HAND_ANGLES|DESIRED_FOREARM_ANGLES|MULTISENSE_COMMAND|PMD_ORDERS2"``
 1. <kbd>[Be A Robot](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickBeARobot.png)</kbd>. This will start the communication channels to the operator workstation. Only click on <kbd>Stop Being A Robot</kbd> when done with all experiments as it will shut everything down. **Light turns light purple**
-1. <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd>. Controller manager manages ROS control components. - If intending to start the neck or hand controller, do not use UI-Builder to start Controller Manager. Instead, ssh into link and run ``controller_manager_D``
+1. **ssh into link and run ``controller_manager_D``** (you likely won't see LCM messages from the robot if using the <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd> button!!). Controller manager manages ROS control components.
 1. <kbd>[Logic Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>, this also loads the actuator coefficients and can hence take a little time (wait for the log message to appear). **Light turns green**
 1. <kbd>[Start IHMC Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>
    * The final message when starting, reported in the controller manager is "Accepted client..."
