@@ -28,6 +28,14 @@ If there is no video feed, check the driver first. If the driver prints the ``` 
 
 The video logs will be stored in ```/media/bignas/raw/video/```.
 
+**Converting video logs to AVI**
+ 1. Convert multiple log files into a single log using the following tool (this will require space that amounts to the sum of the file sizes of the individual files):
+    ```bot-lcm-logsplice log1 log2 log3 combinedLog```
+ 1. Convert combined log file into RAW AVI (this will require about 7.5x the amount of disk space as the log file):
+    ```lcm-log-to-avi -m DECKLINK_VIDEO_CAPTURE -c h264 -l combinedLog```
+ 1. Use [HandBrake](https://handbrake.fr/) to further compress the video (this will take about 1200x less space than the input AVI).
+
+
 ### Recording the Visualization Window
 
 Director has built in video capture tools (on the right side is a movie camera icon):
