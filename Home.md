@@ -43,3 +43,4 @@ This is the OpenHumanoid Wiki. It describes how do use the [OpenHumanoids](https
  * [Making Videos](Making-Videos)
  * [MIDI slider board](Sliderboard-BCF200)
  * [Mounting Rack](Mounting Rack)
+ * [Making Videos](Making-Videos)
