@@ -28,6 +28,7 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 1. **ssh into link and run ``controller_manager_D``** (you likely won't see LCM messages from the robot if using the <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd> button!!). Controller manager manages ROS control components.
 1. <kbd>[Logic Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>, this also loads the actuator coefficients and can hence take a little time (wait for the log message to appear). **Light turns green**
 1. <kbd>[Start IHMC Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>
+   * On link run ```roslaunch ihmc_valkyrie_ros val_wholebody_control_robot.launch``` (as of IHMC 0.3.0 and NASA's cartman release)
    * The final message when starting, reported in the controller manager is "Accepted client..."
    * **If you want to run any of our controller - Neck, Hand, Forearm - you can use the 7.control group in runval**
    * **You _need_ to start JointStatePublisher as the bare minimum**
