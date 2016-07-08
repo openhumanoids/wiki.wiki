@@ -47,17 +47,13 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 Now we turn our attention to Eclipse to start SCS.
 
 1. Start the Remote Visualizer
-1. At the bottom of the SCS window, open the Diagnostics tab
-1. Ramp up slider 7 (second from the right)
-1. Set adaptTorqueOffset to 1 for about 10s, then back to 0
-1. Set transferTorqueOffset to 1
-1. **Ramp down slider 7**
-1. Change to the Startup tab
-1. Set calibrateFootForceSensors to 1
-1. **Lower the robot down** until the foot have made full contact with the ground
-1. Set the requestedHighLevelState to WALKING and then click in another input field. Repeat this (i.e. do it TWICE; there's an IHMC bug)
-1. Ramp up slider 8 to the desired CoM height (roughly half way up to start with)
-1. **Slowly** transition between the standing/init and the whole body controller by ramping up slider 7
+    * Make sure the robot is lifted high enough to perform initialization.
+1. At the bottom of the visualization window, open the ```Low Level Control Mode``` dropdown and select ```calibrate``` (the robot will move).
+1. When the calibration procedure finishes, open the ```Low Level Control Mode``` dropdown and select ```stand prep```.
+1. Lower the robot on the ground.
+1. Use slider 8 on the slider board to set desired pelvis height (60 is a safe value).
+1. Open the ```Low Level Control Mode``` dropdown and select ```high level control```.
+1. The robot will stand up.
 
 ### Enabling ROS communications
 1. To enable IHMC ROS communication, start the 1.ihmc_ros_network_bridge process under 1.ros_bridge in procman
@@ -67,6 +63,9 @@ Now we turn our attention to Eclipse to start SCS.
 1. ```./runROSNetworkProcessor.sh```~~
 
 ### Shutdown
+
+1. Put some slack into the support mechanism.
+1. (In remote visualizer) Open the ```Low Level Control Mode``` dropdown and select ```stand prep```.
 1. Click <kbd>[Stop Being A Robot](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd> in the ui_builder interface, then catch the robot with the lift - do not lift it up before pressing this button or else it will go wild
 2. Shutdown on-board pcs:
 ```
@@ -80,6 +79,11 @@ sudo shutdown now
 3. Turn off Valkyrie: [the switch is located behind the right shoulder, on the backpack](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/RobotPowerButton.png).
 
 # Other Notes
+ * After a fall
+    1. **DO NOT** press E-Stop unless there is a electrical or mechanical failure.
+    1. Put the robot in a safe position and repeat SCS start up procedure from step 3 (or step 2 if you want to recalibrate).
+
+
  * After an E-Stop:
     1. Stop the IHMC Controller.
     1. Stop the Controller Manager.
