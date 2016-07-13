@@ -12,7 +12,7 @@
 ### Clone the IHMC Open Robotics Software Repository
  * Clone the IHMC Open Robotics Software repository: 
 ```Shell
-git clone git@github.com:ihmcrobotics/ihmc-open-robotics-software.git --branch 0.7.10 _IHMCRobotics
+git clone git@github.com:ihmcrobotics/ihmc-open-robotics-software.git --branch new-api-beta3 _IHMCRobotics
 ```
  * June 2016: We are using the `0.7.10` tag which is the latest revision of the "Old IHMC Controller". Currently we are testing the new controller API which is on the `new-api-beta1` and will move to it shortly
 
