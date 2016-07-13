@@ -14,7 +14,7 @@
 ```Shell
 git clone git@github.com:ihmcrobotics/ihmc-open-robotics-software.git --branch new-api-beta3 _IHMCRobotics
 ```
- * June 2016: We are using the `0.7.10` tag which is the latest revision of the "Old IHMC Controller". Currently we are testing the new controller API which is on the `new-api-beta1` and will move to it shortly
+ * July 2016: We are using the `new-api-beta3` tag which is the latest revision of the "New IHMC Controller".
 
  * Open Eclipse and go to <kbd>File</kbd> => <kbd>Import</kbd> => <kbd>Gradle Project</kbd>. Make sure to use version 2.11 of the Gradle plugin. Use the built in ```Buildship``` gradle plugin, not the third party one. If the welcome page shows up, just press next, then use the path where you cloned the repository as the ```Project root directory```. Then click on ```Next```. 
 * Choose the ```Gradle wrapper (recommended)``` and click ```Next``` again. Gradle will now load all the projects. Click ```Finish``` when done.
