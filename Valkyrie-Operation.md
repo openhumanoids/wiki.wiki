@@ -19,11 +19,6 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 ### Booting and Calibrating (Software-side)
 1. Start the [UI-Builder](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ui_builder.png): ```ui_builder &``` and load the ``mission_control_val_[UNIT].uic`` (for Edinburgh: ``mission_control_val_D.uic``) configuration file via the <kbd>file</kbd>=><kbd>add tab(s)(config file)</kbd> dialog. **Light will be rainbow or red**
 1. If you've rebooted the operator workstation or no log messages show up after starting UI-Builder, close UI-Builder and set the inotify_watch_handles via ``~/set_inotify_handles.sh``
-1. Start the LCM tunnels:
-  1. on link: ``bot-lcm-tunnel``
-  1. on zelda: ``bot-lcm-tunnel 10.185.0.40 -s "DESIRED_NECK_ANGLES|DESIRED_HAND_ANGLES|DESIRED_FOREARM_ANGLES|PMD_ORDERS2|PMD_INFO2"``
-  1. on zelda: ``bot-lcm-tunnel -p 1234``
-  1. on vis: ``bot-lcm-tunnel 10.185.0.41:1234 -s "DESIRED_NECK_ANGLES|DESIRED_HAND_ANGLES|DESIRED_FOREARM_ANGLES|MULTISENSE_COMMAND|PMD_ORDERS2"``
 1. <kbd>[Be A Robot](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickBeARobot.png)</kbd>. This will start the communication channels to the operator workstation. Only click on <kbd>Stop Being A Robot</kbd> when done with all experiments as it will shut everything down. **Light turns light purple**
 1. **ssh into link and run ``controller_manager_D``** (you likely won't see LCM messages from the robot if using the <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd> button!!). Controller manager manages ROS control components.
 1. <kbd>[Logic Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>, this also loads the actuator coefficients and can hence take a little time (wait for the log message to appear). **Light turns green**
