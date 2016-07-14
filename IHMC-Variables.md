@@ -8,7 +8,7 @@
   * leftFootSensorForceCalibrationOffsetZ
 
 
-* 5 rpm (preferred OH rate)
+* Laser spin rate in simulation: 5 rpm (preferred OH rate)
   * 0.0833333333 rev per sec
   * 30	deg per sec
   * 0.5236666667 rad per sec (corresponds to yovariable desiredLidarVelocity and lidar_spindle_velocity in ValkyrieSensorInformation)
