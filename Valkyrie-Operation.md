@@ -55,6 +55,7 @@ Now we turn our attention to Eclipse to start SCS:
 1. Use slider 8 on the slider board to set desired pelvis height (60 is a safe value).
 1. Open the ```Low Level Control Mode``` dropdown and select ```high level control```.
 1. The robot will stand up.
+1. Currently, the robot leans to one side. To have it stand more symmetrically, you can `planHomeNominal()` in the director and execute the motion to shift the robot's stance.
 
 ### Shutdown
 
