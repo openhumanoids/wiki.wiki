@@ -40,7 +40,7 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 
 ### Starting SCS and the Remote Visualizer
 
-At this time it is a good idea to start up the director:  (to avoid waiting later)
+At this time it is a good idea to start up the director:  (to avoid waiting when the robot is standing)
 
 1. type `run_val` in a terminal
 1. run the `start_ui` script which will start up the director and all the system
@@ -51,7 +51,7 @@ Now we turn our attention to Eclipse to start SCS:
     * Make sure the robot is lifted high enough to perform initialization.
 1. At the bottom of the visualization window, open the ```Low Level Control Mode``` dropdown and select ```calibrate``` (the robot will move).
 1. When the calibration procedure finishes, open the ```Low Level Control Mode``` dropdown and select ```stand prep```.
-1. Lower the robot on the ground.
+1. Lower the robot on the ground. Place robot with its feet in good contact with the ground, but lower it more than needed.
 1. Use slider 8 on the slider board to set desired pelvis height (60 is a safe value).
 1. Open the ```Low Level Control Mode``` dropdown and select ```high level control```.
 1. The robot will stand up.
