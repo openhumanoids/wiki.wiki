@@ -40,7 +40,8 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 
 ### Starting SCS and the Remote Visualizer
 
-**At this time it is a good idea to start up the director:**  (to avoid waiting later)
+At this time it is a good idea to start up the director:  (to avoid waiting later)
+
 1. type `run_val` in a terminal
 1. run the `start_ui` script which will start up the director and all the system
 
