@@ -39,7 +39,12 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
     4. Servo Robot   
 
 ### Starting SCS and the Remote Visualizer
-Now we turn our attention to Eclipse to start SCS.
+
+**At this time it is a good idea to start up the director:**  (to avoid waiting later)
+1. type `run_val` in a terminal
+1. run the `start_ui` script which will start up the director and all the system
+
+Now we turn our attention to Eclipse to start SCS:
 
 1. Start the Remote Visualizer
     * Make sure the robot is lifted high enough to perform initialization.
@@ -49,13 +54,6 @@ Now we turn our attention to Eclipse to start SCS.
 1. Use slider 8 on the slider board to set desired pelvis height (60 is a safe value).
 1. Open the ```Low Level Control Mode``` dropdown and select ```high level control```.
 1. The robot will stand up.
-
-### Enabling ROS communications
-1. To enable IHMC ROS communication, start the 1.ihmc_ros_network_bridge process under 1.ros_bridge in procman
-
-~~1. SSH into Zelda, e.g. for Unit D (Edinburgh): ```ssh -YC zelda```
-1. ```cd valkyrie```
-1. ```./runROSNetworkProcessor.sh```~~
 
 ### Shutdown
 
