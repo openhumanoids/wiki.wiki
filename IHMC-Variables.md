@@ -1,7 +1,7 @@
 * IMU Drift:
-  * estimatedIMUDriftYawRateFiltered => holds the actual bias estimate.
-  * isIMUDriftYawRateEstimated => lets you know if the drift is currently being estimated. Should be false when the robot is walking
-  * isIMUDriftCompensationActivated => lets you know if the bias is being removed from the IMU measurement.
+  * estimatedIMUDriftYawRateFiltered - holds the actual bias estimate.
+  * isIMUDriftYawRateEstimated - lets you know if the drift is currently being estimated. Should be false when the robot is walking
+  * isIMUDriftCompensationActivated - lets you know if the bias is being removed from the IMU measurement.
 * Feet sensors:
   * leftFootStateEstimatorForceEstimatorForceZ
   * raw_force_z_leftAnkleRoll
