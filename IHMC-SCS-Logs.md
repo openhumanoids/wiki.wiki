@@ -29,13 +29,12 @@ Valkrie LCM log example:
 - Of which 2 MB/sec is from CAMERA at 4Hz
 
 ### Playing SCS Logs to LCM (Work in progress)
-Modifications to LogVisualizer.java to transmit LCM traffic
-* I could modify it to transmit the test message from the LCM tutorial
+The following are modifications to LogVisualizer.java to allow signals from IHMC's logs to be directly transmitted to LCM. (In this case using an lcmtypes jar called example_types.jar)
 
-First add jars to project:
+First add jars to project in Eclipse:
 * Project -> properties
 * Java Build Path -> Libraries
-* 'Add External JARs' -> added examples_types.jar and lcm.jar
+* 'Add External JARs' -> added example_types.jar and lcm.jar
 
 At top of LogVisualizer.java add:
 
@@ -63,4 +62,4 @@ msg.enabled = true;
 lcm.publish("EXAMPLE", msg);
 ```
 
-... this transmits the EXAMPLE message which you can see with the bot-spy
+... when playing back a log, it will transmit the EXAMPLE message which you can see with the bot-spy
