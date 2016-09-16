@@ -19,6 +19,7 @@ The manual for the camera can be downloaded [here](http://documents.blackmagicde
 ![](http://terminator.robots.inf.ed.ac.uk/public/valkyrie/guides/BlackmagicMicroStudio4Kmonitor.jpg)
 
 **Recording video logs:**
+ 1. Start the deputy ```bot-procman-deputy -n observer```
  1. Start the bot-procman-sheriff with the following config file ```$DRC_BASE/software/config/video_capture/video_capture_edi.pmd```.
  1. Start the script called ```start```. This will start the server, the logger, and the camera driver.
  * (Optional) To manually start stop the logger, only start the ```capture_driver_SDI``` and ```server```. Then run the ```logger``` when you want to start logging.
