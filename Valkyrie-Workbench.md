@@ -45,6 +45,9 @@ source ~/.bashrc
 1. Finish the setup by following ```Final Steps``` from the [Valkyrie Source Code](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Valkyrie-Source-Code) wiki.
 
 # Setting up Robonet communication
+Logic power supply: 12V @ max 1560mA
+Motor power supply: 24V @ max 1560mA
+
 1. Turn on logic power for the arm (yellow LED on the Athena board will turn on - visible with the covers off).
 1. In 1st terminal window: run ```smtcore``` (no output is expected).
 1. In 2nd terminal window: run ```control_bench``` which is an alias for ```control -r val_indigo/install/share/nasa_val_config_files/robonet_schedules/forearm_testbed.yaml```. Create the alias in your ```~/.bash_aliases``` if you want to use it. The ```forearm_testbed.yaml``` file was creates specifically for use of the left arm with the test bed. Other files can be loaded instead (e.g. right arm).
