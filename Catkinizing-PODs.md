@@ -16,6 +16,33 @@ Dependencies:
   - ```sudo apt-get install python-catkin-tools```
 - [rosdep]() - also available from ROS repositories: ```sudo apt-get install python-rosdep``` (no need to install ROS itself).
 
+Working example:
+```
+# Install dependencies
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt-key adv --keyserver hkp://ha.pool.sks-keyservers.net --recv-key 0xB01FA116
+echo deb http://terminator.robots.inf.ed.ac.uk/apt/ ./ | sudo tee -a /etc/apt/sources.list
+sudo apt-get update
+sudo apt-get install liblcm python-rosdep python-catkin-tools
+
+# Create workspace
+mkdir ~/externals_ws
+cd ~/externals_ws
+catkin config --init --mkdirs --install --cmake-args -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_FLAGS=-std=c++11
+catkin config --extend /opt/ros/indigo
+
+# Clone packages
+cd ~/externals_ws/src
+git clone git@github.com:ipab-slmc/lcm_catkin.git
+git clone -b vi-catkin-tools git@github.com:openhumanoids/bot_core_lcmtypes.git
+git clone -b vi-catkin git@github.com:openhumanoids/libbot.git
+cd ~/externals_ws
+catkin build -s
+
+# Source the environment
+source ~/externals_ws/install/setup.bash
+```
+
 # Overview
 All the pods in the oh-distro can be migrated to catkin one by one, starting at the bottom of the dependency hierarchy. To do this efficiently, you may want to pick a pod, migrate it and test it in the catkin environment while the podbuild environments still works. This avoids breaking issues allows for backward compatibility (for as long as we require it).
 
@@ -31,7 +58,7 @@ Bot podbuild and catkin can coexist next to each other. Because of this, it is p
   1. Push changes back to catkin workspace and validate that the package still builds.
 1. Continue to next package.
 
-In theory, the source code should no need changing when catkinizing the pod. Unfortunatelly, in practice, lot of the code contains hard coded relative or absolute paths specific to the pods build system. Catkin tools assume that each package build separately, which means that these buildsystem-specific paths have to removed. This will make the code more modular, compatible with catkin, keep it compatible with pods, but it often requires minor refactoring. When this is necessary, the above steps should make the process easier.
+In theory, the source code should no need changing when catkinizing the pod. Unfortunately, in practice, lot of the code contains hard coded relative or absolute paths specific to the pods build system. Catkin tools assume that each package build separately, which means that these buildsystem-specific paths have to removed. This will make the code more modular, compatible with catkin, keep it compatible with pods, but it often requires minor refactoring. When this is necessary, the above steps should make the process easier.
 
 # Setting up a workspace
 If you name your workspace ```testing_ws``` you may use the following commands:
