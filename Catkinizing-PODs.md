@@ -14,9 +14,9 @@ Dependencies:
 - [catkin_tools](https://catkin-tools.readthedocs.io/en/latest/) - available from ROS apt respositories:
   - Follow steps 1.1 to 1.3 of the ROS [installation guide](http://wiki.ros.org/indigo/Installation/Ubuntu) (no need to install ROS itself)
   - ```sudo apt-get install python-catkin-tools```
+- [rosdep]() - also available from ROS repositories: ```sudo apt-get install python-rosdep``` (no need to install ROS itself).
 
 # Setting up a workspace
-Do this once per PC/user-account.
 If you name your workspace ```testing_ws``` you may use the following commands:
 ```bash
 mkdir ~/testing_ws
@@ -39,3 +39,28 @@ OH-distro is composed of externals and the main software directory. This can be 
 cd ~/software_ws
 catkin config --extend ~/externals_ws/install
 ```
+
+# Resolving system dependencies
+Catkin packages define their dependencies in their ```package.xml``` file. This is similar to calling ```set(<pkg_name>_depends <deps>)``` in [externals.cmake](https://github.com/openhumanoids/oh-distro-private/blob/master/software/externals/cmake/externals.cmake).
+
+The ```package.xml``` file allows you to define dependencies on both catkin packages and system libraries. Catkin dependencies get resolved at compile time. Any resulting errors usually mean that some of the source code has not been checked out or that the workspace does not extend the correct parent.
+
+### rosdep setup
+System dependencies get resolved using ```rosdep```. This tool will scan through the package files and check if the specified system system libraries are installed.
+
+To setup the rosdep tool run ```sudo rodep init``` (once per PC). This will update a list of config files used for searching for system dependencies. You can find out which system dependencies are supported by searching through the config files ([base](https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/base.yaml), [python](https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/python.yaml)). It is also possible to add config files for system dependencies that are not on the list. See the [lcm_catkin package](https://github.com/ipab-slmc/lcm_catkin/tree/master/rosdep) for more details.
+
+Once the config files are generated, you have to update the rosdep cache by running ```rosdep update``` (no sudo!). Do this every time you update the rosdep config files.
+
+### Installing dependencies
+To install dependencies run the following command from your workspace root:
+```
+rosdep install --from-paths src/ -i -y
+```
+You can also check for dependencies by running:
+```
+rosdep check --from-paths src/ -i -y
+```
+
+The rosdep tool should eventually replace the monolithic ```sudo apt-get install``` command from the main oh-distro readme file.
+
