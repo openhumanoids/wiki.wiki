@@ -1,9 +1,9 @@
 This is guide for catkinizing podbuild based packages. The focus is on the following steps:
+- High level overview
 - Setting up a workspace
 - Resolving system dependencies
 - LCM in catkin
 - Catkinizing a package
-- Testing compatibility
 
 The aim is to setup, compile and run packages from a catkin workspace using [catkin_tools](https://catkin-tools.readthedocs.io/en/latest/).
 
