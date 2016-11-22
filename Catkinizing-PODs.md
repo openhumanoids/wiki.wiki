@@ -122,7 +122,19 @@ Note:
 - Python modules will be installed in ```lib/python2.7/dist-packages/<module_name>```, where module name is the package name without the ```_lcmtypes``` string (e.g. ```bot_core``` for ```bot_core_lcmtypes```). If another package called ```bot_core``` were to install it's python modules into the standard path, it could potentially cause naming issues. Avoid naming related packages ```my_package``` and ```my_package_lcmtypes```.
 - If a lcmtypes package depends on another lcmtypes package, add a dependency as with any other catkin package.
 
-# Catkinizing a package
+# Catkinizing a pod
+A catkin package is directory containing a ```package.xml``` file and a ```CMakeLists.txt``` file.
+Because of this, you can copy the source of any pod into a catkin workspace without affecting it any way.
+To turn the into a catkin package only requires to create a sub-directory with these two files.
 
+Catkin can compile CMake projects natively. The reason why pods have to be catkinized is that the podbuild system creates temporary files in the source directory which is against the catkin workspace rules.
 
-If you are migrating an existing package, copy the whole non-catkinized package into ```src/```, then create a ```catkin``` sub-directory (e.g. ```src/my_non_catkin_package/catkin```), ``cd`` into this directory and create a catkin package as shown above.
+If you are migrating an existing package, copy the whole non-catkinized package into ```src/```, then create a ```catkin``` sub-directory (e.g. ```src/my_non_catkin_package/catkin```), ``cd`` into this directory and create a catkin package using ```catkin create pkg my_package```.
+
+After this, you can edit the ```package.xml``` to add dependencies and ```CMakeLists.txt``` to add any required compilation steps (add include paths, libraries, executables, find system dependencies, ...).
+
+A native catkin package expects the source files to be created relative to the ```CMakeLists.txt``` file (e.g. in the ```src``` directory of the package). For pods, you can specify the relative path to pint to the exiting code in the parent directory, e.g. ```../../src/library.cpp```. This way the compatibility with the podbuild will be preserved.
+
+For examples of catkinized packages showing how to handle compiler flags, library linking, handling system dependencies, installing python, java code, scripts and config files, see the [bot_core_lcmtypes](https://github.com/openhumanoids/bot_core_lcmtypes/tree/vi-catkin-tools) and [libbot](https://github.com/openhumanoids/libbot/tree/vi-catkin) packages.
+
+You can create multiple packages out of one pod, if that is required. For example, libbot defines the following catkin packages all at once: bot_core, bot_frames, bot_frames_lcmtypes, bot_lcmgl, bot_lcmgl_lcmtypes, bot_lcm_utils, bot_param, bot_param_lcmtypes, bot_procman, bot_procman_lcmtypes and bot_vis.
