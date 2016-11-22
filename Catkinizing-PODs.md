@@ -16,6 +16,23 @@ Dependencies:
   - ```sudo apt-get install python-catkin-tools```
 - [rosdep]() - also available from ROS repositories: ```sudo apt-get install python-rosdep``` (no need to install ROS itself).
 
+# Overview
+All the pods in the oh-distro can be migrated to catkin one by one, starting at the bottom of the dependency hierarchy. To do this efficiently, you may want to pick a pod, migrate it and test it in the catkin environment while the podbuild environments still works. This avoids breaking issues allows for backward compatibility (for as long as we require it).
+
+Bot podbuild and catkin can coexist next to each other. Because of this, it is possible to keep a clone of a pod in the pods buildtree and separate clone in a catkin workspace. The migration should then follow these steps:
+
+1. Ensure that the pod build within the pod buildtree.
+1. Create a catkin workspace (if it doesn't exist already)
+1. Clone the pod into the catkin workspace.
+1. Catkinize the pod, ideally with no to minimal changes to the source code (only changing the CMake files).
+1. If changes were made to the source code:
+  1. Commit the changes to the repo.
+  1. Check pull the changes into the pods buildtree (fix any/all issues).
+  1. Push changes back to catkin workspace and validate that the package still builds.
+1. Continue to next package.
+
+In theory, the source code should no need changing when catkinizing the pod. Unfortunatelly, in practice, lot of the code contains hard coded relative or absolute paths specific to the pods build system. Catkin tools assume that each package build separately, which means that these buildsystem-specific paths have to removed. This will make the code more modular, compatible with catkin, keep it compatible with pods, but it often requires minor refactoring. When this is necessary, the above steps should make the process easier.
+
 # Setting up a workspace
 If you name your workspace ```testing_ws``` you may use the following commands:
 ```bash
