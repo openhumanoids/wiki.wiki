@@ -45,7 +45,7 @@ Catkin packages define their dependencies in their ```package.xml``` file. This 
 
 The ```package.xml``` file allows you to define dependencies on both catkin packages and system libraries. Catkin dependencies get resolved at compile time. Any resulting errors usually mean that some of the source code has not been checked out or that the workspace does not extend the correct parent.
 
-### rosdep setup
+### Setup rosdep
 System dependencies get resolved using ```rosdep```. This tool will scan through the package files and check if the specified system system libraries are installed.
 
 To setup the rosdep tool run ```sudo rodep init``` (once per PC). This will update a list of config files used for searching for system dependencies. You can find out which system dependencies are supported by searching through the config files ([base](https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/base.yaml), [python](https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/python.yaml)). It is also possible to add config files for system dependencies that are not on the list. See the [lcm_catkin package](https://github.com/ipab-slmc/lcm_catkin/tree/master/rosdep) for more details.
@@ -64,3 +64,65 @@ rosdep check --from-paths src/ -i -y
 
 The rosdep tool should eventually replace the monolithic ```sudo apt-get install``` command from the main oh-distro readme file.
 
+# LCM in catkin
+The [lcm_catkin](https://github.com/ipab-slmc/lcm_catkin) package is a wrapper around the system installed version of LCM. It exposes the message generation in a similar way the ROS message generation works.
+
+The only dependency of this package is LCM. You can either compile it from [source](https://github.com/lcm-proj/lcm/tree/v1.3.1) (v1.3.1 has been tested) or you can use apt-get/rosdep and a precompiled debian package. We host it locally. The instructions for setting it up are [here](https://github.com/ipab-slmc/lcm_catkin/tree/master/deb).
+
+### Creating a package defining LCM types
+Example of a package defining LCM types is [bot_core_lcmtypes](https://github.com/openhumanoids/bot_core_lcmtypes/tree/vi-catkin-tools/catkin/bot_core_lcmtypes).
+
+To create a new package or migrate an existing one:
+
+1. Create a catkin package in the ```src/``` directory of your workspace (or any sub-directory of ```src```) by running:
+  
+  ```
+catkin create pkg my_types_lcmtypes
+  ```
+ 
+  (for a package called ```my_types```).
+1. Add a dependency on ```lcm_catkin``` in the ```package.xml``` (See [example](https://github.com/openhumanoids/bot_core_lcmtypes/blob/vi-catkin-tools/catkin/bot_core_lcmtypes/package.xml).).
+1. Create type files in the ```lcmtypes``` sub-directory of your package, e.g. 
+
+  ```
+<path_to_package>/my_types_lcmtypes/lcmtypes/my_types_robot_state_t.lcm
+  ```
+
+1. Then edit the ```CMakeLists.txt```:
+  1. Find the lcm_catkin package:
+ 
+    ```find_package(catkin REQUIRED COMPONENTS lcm_catkin)```
+  
+  1. Call the captin_package macro. Export a library with the same name as the project and export dependency on lcm_catkin:
+
+    ```catkin_package(LIBRARIES ${PROJECT_NAME} CATKIN_DEPENDS lcm_catkin)```
+
+  1. (OPTIONAL) Use the ```FindLCM(../../)``` to specify the relative path to the lcmtypes directory (useful for migrating a pod).
+  1. Use the ```AddLCM(my_types_robot_state_t)``` macro. You can list multiple types (space separated).
+  1. (OPTIONAL) Use the ```AddSpyLCM(my_package my_spy_plugin.java)``` macro to add LCM spy plugins. First argument is the plugin name, the rest is a list of source files.
+  1. Use the ```GenerateLCM()``` macro to generate the LCM types.
+
+There are several rules to creating packages with lcmtypes:
+- The package name has to end with ```_lcmtypes```, e.g. ```bot_core_lcmtypes```.
+- The package should only contain LCM types, no other code.
+- All the LCM related CMake macros have to be called after ```find_package```.
+- ```FindLCM()``` has to be called before ```AddLCM()``` and ```AddSpyLCM()```.
+- ```AddLCM()``` and ```AddSpyLCM()``` have to be called before ```GenerateLCM()```.
+
+Such package will generate c/c++, python and Java code, spy plugins (Java) and sort out dependencies between types. The resulting files will be installed in:
+- ```include/lcmtypes/``` - c/c++ headers
+- ```lib/``` - c libraries
+- ```lib/python2.7/dist-packages/<module_name>``` - python modules
+- ```share/java``` - java types and spy plugings
+
+This setup will work for both install and devel space configured workspaces.
+
+Note:
+- c/c++ headers will be installed in the ```include/lcmtypes/```. This is a non-standard directory for catkin but its required for simplicity of integration existing code and tools.
+- Python modules will be installed in ```lib/python2.7/dist-packages/<module_name>```, where module name is the package name without the ```_lcmtypes``` string (e.g. ```bot_core``` for ```bot_core_lcmtypes```). If another package called ```bot_core``` were to install it's python modules into the standard path, it could potentially cause naming issues. Avoid naming related packages ```my_package``` and ```my_package_lcmtypes```.
+- If a lcmtypes package depends on another lcmtypes package, add a dependency as with any other catkin package.
+
+# Catkinizing a package
+
+
+If you are migrating an existing package, copy the whole non-catkinized package into ```src/```, then create a ```catkin``` sub-directory (e.g. ```src/my_non_catkin_package/catkin```), ``cd`` into this directory and create a catkin package as shown above.
