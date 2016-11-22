@@ -43,7 +43,7 @@ catkin build -s
 source ~/externals_ws/install/setup.bash
 ```
 
-This should allow you to run ```bot-spy```, ```lcm-logplayback```, and other utilities from libbot to test the core packages.
+This should allow you to run ```bot-spy```, ```lcm-logplayer```, and other utilities from libbot to test the core packages.
 
 # Overview
 All the pods in the oh-distro can be migrated to catkin one by one, starting at the bottom of the dependency hierarchy. To do this efficiently, you may want to pick a pod, migrate it and test it in the catkin environment while the podbuild environments still works. This avoids breaking issues allows for backward compatibility (for as long as we require it).
