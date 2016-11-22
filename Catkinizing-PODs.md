@@ -17,7 +17,7 @@ Dependencies:
 - [rosdep]() - also available from ROS repositories: ```sudo apt-get install python-rosdep``` (no need to install ROS itself).
 
 Working example:
-```
+```bash
 # Install dependencies
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
 sudo apt-key adv --keyserver hkp://ha.pool.sks-keyservers.net --recv-key 0xB01FA116
