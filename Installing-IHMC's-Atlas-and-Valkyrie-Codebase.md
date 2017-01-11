@@ -12,21 +12,16 @@
 ### Clone the IHMC Open Robotics Software Repository
  * Clone the IHMC Open Robotics Software repository: 
 ```Shell
-git clone git@github.com:ihmcrobotics/ihmc-open-robotics-software.git --branch new-api-beta3 _IHMCRobotics
+git clone git@github.com:ihmcrobotics/ihmc-open-robotics-software.git --branch new-api-beta6 _IHMCRobotics
 ```
- * July 2016: We are using the `new-api-beta3` tag which is the latest revision of the "New IHMC Controller".
+ * January 2017: We are using the `new-api-beta6` tag which is the latest revision of the "New IHMC Controller", mirroring what's on the robot.
 
- * Open Eclipse and go to <kbd>File</kbd> => <kbd>Import</kbd> => <kbd>Gradle Project</kbd>. Make sure to use version 2.11 of the Gradle plugin. Use the built in ```Buildship``` gradle plugin, not the third party one. If the welcome page shows up, just press next, then use the path where you cloned the repository as the ```Project root directory```. Then click on ```Next```. 
+ * Open Eclipse and go to <kbd>File</kbd> => <kbd>Import</kbd> => <kbd>Gradle Project</kbd>. Use the built in ```Buildship``` gradle plugin, not the third party one. If the welcome page shows up, just press next, then use the path where you cloned the repository as the ```Project root directory```. Then click on ```Next```. 
 * Choose the ```Gradle wrapper (recommended)``` and click ```Next``` again. Gradle will now load all the projects. Click ```Finish``` when done.
-
-Out of date notes:
-* Note: The Eclipse Buildship Gradle plugin may cause the import process to fail. This is due to conflicting versions of gradle. There are two possible solutions (both may be required depending on the version of your Eclipse installation):
-* Update the gradle plugin: From main menu: ```Help``` -> ```Eclipse Marketplace...```, search for "buildship" plugin, click on ```Installed``` to go to plugin details, and ```Update```.
-* When importing the projects, specify the gradle version on the ```Import Options``` page of the import wizard. Version ```2.11``` is known to work.
 
 ### Setup your NetworkParameters.ini:
 After importing the code into Eclipse, open the file listing
-* For simulations on you computer run: us.ihmc.communication.configuration.NetworkParametersCreator and click [save]. The default values point to localhost.
+* For simulations on your computer run: us.ihmc.communication.configuration.NetworkParametersCreator and click [save]. The default values point to localhost.
 
 # Running SCS
 
@@ -42,19 +37,19 @@ After importing the code into Eclipse, open the file listing
 ### To run Valkyrie paired with Drake Designer UI
 * To use the IHMC ROS Api you need to tell SCS your ROS UI details. Its sufficient to run NetworkParametersCreator and click [save]. This will point to localhost
 
-Having [installed the MITDRC](https://github.com/openhumanoids/main-distro/blob/master/README.rst) and IHMC codebases. These instructions will
+Having [installed the OpenHumanoids](https://github.com/openhumanoids/oh-distro-private/blob/master/README.rst) and IHMC codebases. These instructions will
 set up the bridge between the two system (through IHMC's ROS API)
 
 * Start a roscore in a terminal
 * In a second terminal open and launch the Drake Designer using procman:
-  * ``cd ~/ipab-distro/drc/software/config/val_sim_scs``
+  * ``cd ~/oh-distro-private/software/config/val_sim_scs``
   * ``bot-procman-sheriff -l robot.pmd``
   * Launch the 'start_ui' script to launch the UI, planners and other utilities
 
 Launch SCS from Eclipse
-* alt-ctrl-t "ValkyireIPABSimulator"
+* alt-ctrl-t "ValkyrieROSAPISimulator" or "OpenHumanoidsSimulator"
 * Run as -> Java Application
-* The robot will drop to the ground and balance in SCS and in Drake-designer. You can walk around and move the arms using the designer
+* The robot will drop to the ground and balance in SCS and in Director. You can walk around and move the arms using the designer
 
 Terminating:
 * Press the red button in eclipse
@@ -73,23 +68,8 @@ Using your own simulation environment:
 
 # Other
 **Debugging**
-* Some of our sims just require a great deal of RAM, ~4GB
+* Some of our sims just require a great deal of RAM, generally >8GB
 * HOWTO-Increasingthedefaultmaximumheapsize-280115-1101-2.pdf.
-
-
-# DEPRECATED
-The instructions below were from the era when we still used Hephaestus
-
-* Help -> Eclipse Marketplace
-* Install Subclipse (1.10+) including restart
-* Allow subversion to interact with gnome despite a bug ("Subversion 1.6 constains a bug that causes ...")
-* Install "Gradle IDE Pack" from Marketplace
-* Uncheck everything but: Enide Gradle, Gradle IDE and Minimalist Gradle Editor
-
-### Clone the IHMC Open Robotics Software Repository
- * Clone the IHMC Open Robotics Software repository as a local workspace, e.g. to ~/workspace: ```git clone git@bitbucket.org:ihmcrobotics/ihmc-open-robotics-software.git workspace```
- * Open Eclipse and go to <kbd>File</kbd> => <kbd>Import</kbd> => <kbd>Gradle Project</kbd>, then select the workspace folder/git repository and create a folder ``_workspace`` underneath the folder that you have just cloned and click on <kbd>Build Model</kbd>
- * Once the model has been build, click on <kbd>Select All</kbd>, and then <kbd>Finish</kbd> to import
 
 ### Opening up Eclipse
 * Launch Eclipse, and in the dialog where it asks for a Workspace location at start point it to the Workspace you just created.
@@ -97,29 +77,6 @@ The instructions below were from the era when we still used Hephaestus
 * At the top is a text field to point it to a "Model", you will want to point it at the folder in your workspace that begins with an underscore (it should be _<Workspace Name>).
 * Select that, click Build Model, and if all is well you should get no errors.  Select all the projects and finish.
 * The Eclipse package explorer will list about 25 packages: Atlas at the top and ValkyrieHardwareDrivers at the bottom.
-
-### Checkout IHMC codebase
-Hephaestus 0.4.8beta requires Java 8 (as will all future IHMC code).
-
-* Download Hephaestus (IHMC tool for code managment):
-
-    https://s3-us-west-2.amazonaws.com/ihmc/hephaestus/Hephaestus-0.4.8-beta-linux.jar
-
-* Enable permissions: ``chmod +x Hephaestus----.jar``
-* right click on the .jar, Open With your JRE (alternatively you can run it from the command line using "java -jar <file>")
-  * Press 'continue' if it complains about a GTK3 Warning
-* If needed, the Username is ReadOnlyGuest and password is IHMC????z (ask Vlad or Maurice for password)
-* Select all available projects
-* Use this as your workspace location: /home/yourname/workspace
-* Then click "create workspace"
-* Code checkout begins and can then take 5-10 mins. (Typical workspace directory size is 1.7GB)
-* Once your checkout is complete you can close Hephaestus.
-
-**Team Synchronize (updating your SVN)**
-* In Eclipse, in the top right, there's a little four paned box with a Plus next to the word "Java", hit this to add a new Perspective and select the "Team Synchronize" perspective.
-* In the left pane, in that little "Synchronize" view, click the farthest left button that's a yellow cylinder and a window, choose "SVN", then select all and proceed
-* And after this sync is done it should show all of your incoming and outgoing changes, there's a button that looks like a piece of paper with an arrow pointing to the left, if you hover over it it'll show a tooltip that says "Update All Incoming Changes", click that.
-* The Gradle dependencies don't always update properly after checking out new code. To fix this, select all projects in the package explorer > right click > Gradle > Refresh all.
 
 **Checkout a specific revision**
 * In eclipse, select all projects in the package explorer > right click > Team > Switch to another branch/tag/revision
