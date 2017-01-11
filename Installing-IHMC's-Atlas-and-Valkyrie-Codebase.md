@@ -26,7 +26,7 @@ After importing the code into Eclipse, open the file listing
 # Running SCS
 
 ### Running a test program
-* Ctrl+Shift+T to search for files, jump to arbitrary files by file name using Ctrl+Shift+R
+* <kbd>CTRL</kbd>+<kbd>SHFT</kbd>+<kbd>T</kbd> to search for files, jump to arbitrary files by file name using Ctrl+Shift+R
 * Open ValkyrieFlatGroundWalkingTrack or AtlasFlatGroundWalkingTrack
 * use "java application" for the "run as"
 * The SCS system will startup and the robot will drop to the ground and balance
@@ -47,7 +47,7 @@ set up the bridge between the two system (through IHMC's ROS API)
   * Launch the 'start_ui' script to launch the UI, planners and other utilities
 
 Launch SCS from Eclipse
-* alt-ctrl-t "ValkyrieROSAPISimulator" or "OpenHumanoidsSimulator"
+* <kbd>CTRL</kbd>+<kbd>SHFT</kbd>+<kbd>T</kbd> "ValkyrieROSAPISimulator" or "OpenHumanoidsSimulator"
 * Run as -> Java Application
 * The robot will drop to the ground and balance in SCS and in Director. You can walk around and move the arms using the designer
 
