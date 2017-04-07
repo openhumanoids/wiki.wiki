@@ -21,6 +21,7 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 1. If you've rebooted the operator workstation or no log messages show up after starting UI-Builder, close UI-Builder and set the inotify_watch_handles via ``~/set_inotify_handles.sh``
 1. <kbd>[Be A Robot](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickBeARobot.png)</kbd>. This will start the communication channels to the operator workstation. Only click on <kbd>Stop Being A Robot</kbd> when done with all experiments as it will shut everything down. **Light turns light purple**
 1. **ssh into link and run ``controller_manager_D``** (you likely won't see LCM messages from the robot if using the <kbd>[Controller Manager: Start](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/ClickControllerManagerStart.png)</kbd> button!!). Controller manager manages ROS control components.
+1. Start bot-procman: type `runval` in a terminal
 1. <kbd>[Controllers](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>
    * (vis04) Use the ```Start IHMC Controller``` button in the ui_builder (don't use the terminal for this).
    * (link) The final message when starting, reported in the controller manager is "Accepted client..."
@@ -42,7 +43,6 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 
 At this time it is a good idea to start up the director:  (to avoid waiting when the robot is standing)
 
-1. type `run_val` in a terminal
 1. run the `start_ui` script which will start up the director and all the system
 
 Now we turn our attention to Eclipse to start SCS:
