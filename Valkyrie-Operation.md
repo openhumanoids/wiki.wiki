@@ -30,8 +30,8 @@ Also have a look at NASA's [Booting Up guide](https://github.com/NASA-JSC-Roboti
 1. <kbd>[Logic Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>, this also loads the actuator coefficients and can hence take a little time (wait for the log message to appear). **Light turns green**
 1. Add the Robot Status tab by going to <kbd>File</kbd>=><kbd>Add Tab</kbd> and load the robot status file. This has to be done after becoming a robot!
 1. Turn on the wireless E-Stop by flipping its power switch (lights should be all green).
-1. Clear faults/E-Stop in ui_builder.
 1. <kbd>[Motor Power: On](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png)</kbd>.  The capacitors charge taking about 10s. Do NOT servo until it finishes, otherwise you will trigger an overvoltage error and have to restart from the very beginning. **Light will turn purple for 10 seconds, and then blue**
+1. Clear faults/E-Stop in ui_builder.
 1. Turn on the robot servos to initialize rotors: [Mode Controls panel](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/MissionControl.png). The procedure should be, for each component: 
     1. Servo [COMPONENT]
     2. Park [COMPONENT]
