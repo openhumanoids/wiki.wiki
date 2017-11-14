@@ -1,5 +1,36 @@
 #### NASA's instructions to: [Getting-Valkyrie-Walking-With-IHMC's-Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Getting-Valkyrie-Walking-With-IHMC's-Controller)
 
+___________________________________________________________________
+**_These are the new 0.10 controller instructions that are subject to change. They are quite complicated so if you have any questions please do ask Wolf._**
+
+1. Be A Robot
+2. Stop Being A Robot
+3. Start smtcore on visualizer in terminal
+4. Start val_deploy on link: roslaunch val_deploy val_comm_control.launch model_file:=model/urdf/valkyrie_D.urdf io_file:=robonet_io_config/full_main.io
+4.a. If Be A Robot throws errors, a) start smtcore on con04, then ssh link: rosrun power_api pdbmti_boot (LED should be white) [only required first time you come from cold]
+5. Start IHMC controller from ui_builder
+6. Run ``runval`` on the visualizer computer and start ``JointStatePublisher`` in group ``7.control``
+7. Logic Power On in ui_builder
+8. Add new tab to ui_builder: ihmc_robot_status.ui
+9. Turn on the E-Stop
+10. Motor Power On
+11. Servo groups individually and park shortly after (to initialise), manually initialise joints by moving them slightly in parked mode until all RInit columns are green (this does not apply to the thumb rolls and hands)
+12. Once all motors are initialised, servo the groups
+13. Start eclipse
+14. Start RemoteValkyrieVisualizer and connect to the link04 session (if errors are shown upon starting, click Proceed - it's fine)
+15. While hanging, change the high level mode to "Calibration" - the procedure will complete automatically
+16. Lower the robot onto the ground
+17. **DO NOT SET THE DESIRED HEIGHT ON THE SLIDERBOARD - LEAVE IT AT 0!!**
+18. Change to High Level Control
+19. In Procman Sheriff, execute the start_ui script
+20. Start logging and video capture!
+
+**DO NOT WALK IF YOU'VE SET planHomeNominal - the pelvis height sliders won't work and it will fall**
+
+**THERE IS A KNOWN ISSUE THAT WILL CAUSE THE ROBOT TO CRASH/FALL AFTER ABOUT 30-45mins - DO NOT GIVE IT TOO MUCH SLACK!**
+
+___________________________________________________________________
+
 
 ***
 
