@@ -123,12 +123,12 @@ To create a new package or migrate an existing one:
 1. Create a catkin package in the ```src/``` directory of your workspace (or any sub-directory of ```src```) by running:
   
   ```
-catkin create pkg my_types_lcmtypes
+catkin create pkg my_types_lcmtypes --catkin-deps lcm_catkin
   ```
  
-  (for a package called ```my_types```).
-1. Add a dependency on ```lcm_catkin``` in the ```package.xml``` (See [example](https://github.com/openhumanoids/bot_core_lcmtypes/blob/vi-catkin-tools/catkin/bot_core_lcmtypes/package.xml).).
-1. Create type files in the ```lcmtypes``` sub-directory of your package, e.g. 
+  (for a package called ```my_types```). All packages containing LCM type definitions must use the suffix '_lcmtypes'. The name of the package without the suffix must be the same as the name of the package 
+1. Add a dependency on ```lcm_catkin``` (if you haven't done so already as shown above) in the ```package.xml``` (See [example](https://github.com/openhumanoids/bot_core_lcmtypes/blob/vi-catkin-tools/catkin/bot_core_lcmtypes/package.xml).).
+1. Create type files in the ```lcmtypes``` sub-directory of your package, e.g. defined in the type definition (e.g. ```package my_types;``` must be defined within a catkin package named ```my_types_lcmtypes```).
 
   ```
 <path_to_package>/my_types_lcmtypes/lcmtypes/my_types_robot_state_t.lcm
