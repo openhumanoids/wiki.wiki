@@ -1,7 +1,7 @@
 #### NASA's instructions to: [Getting-Valkyrie-Walking-With-IHMC's-Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Getting-Valkyrie-Walking-With-IHMC's-Controller)
 
 ### Power up
-1. Turn on both power supplies.
+1. Turn on both [power supplies](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/JuiceBoxButtons.png).
 1. Turn on the robot ([power button on the shoulder](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/RobotPowerButton.png)).
 
 ### Start up (IHMC 0.10 as of June 2018)
@@ -52,7 +52,7 @@ shutdown_zelda
 shutdown_link
 ```
 1. Turn off Valkyrie: [the switch is located behind the right shoulder, on the backpack](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/RobotPowerButton.png).
-1. Turn off power supplies.
+1. Turn off [power supplies](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/JuiceBoxButtons.png).
 
 ___________________________________________________________________
 
