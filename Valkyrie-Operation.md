@@ -2,7 +2,7 @@
 
 ### Power up
 1. Turn on both power supplies.
-1. Turn on the robot (power button on the shoulder).
+1. Turn on the robot ([power button on the shoulder](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/RobotPowerButton.png)).
 
 ### Start up (IHMC 0.10 as of June 2018)
 1. Start `ui_builder`.
@@ -17,21 +17,25 @@
 1. Servo groups individually and park shortly after (to initialise), manually initialise joints by moving them slightly in parked mode until all Init columns are green (this does not apply to the thumb rolls and hands)
 1. Once all motors are initialised, servo the groups
 
-### Running tests
-1. In ui_builder: Menu > `File` > `Add tab` > `robot_tests_edi.ui`.
-1. Either use the `start state publisher` button, or in terminal: `roslaunch valkyrie_testing_edi robot_state.launch`.
-
-### Running Multisense
-1. In terminal: `roslaunch valkyrie_testing_edi robot_state.launch` (if not already running).
-1. In terminal: `ssh zelda`, then `roslaunch multisense_bringup ~/multisense.launch` .
-1. Either use rqr Dynamic Reconfigure plugin or use the terminal to set the `motor_speed` (eg., 3.0). The laser will start rotating when you subscribe to the point cloud topic.
-
 ### Running IHMC controller
+1. Finish all [Start up](https://github.com/openhumanoids/wiki/wiki/Valkyrie-Operation/_edit#start-up-ihmc-010-as-of-june-2018) steps as described above.
 1. Start eclipse (from the terminal)
 1. Start RemoteValkyrieVisualizer and connect to the link04 session (if errors are shown upon starting, click Proceed - it's fine)
 1. While hanging, change the high level mode to "Calibration" - the procedure will complete automatically
 1. Lower the robot onto the ground
 1. Change to High Level Control
+
+### Running tests
+1. Finish all [Start up](https://github.com/openhumanoids/wiki/wiki/Valkyrie-Operation/_edit#start-up-ihmc-010-as-of-june-2018) and [Running IHMC controller](https://github.com/openhumanoids/wiki/wiki/Valkyrie-Operation/_edit#running-ihmc-controller) steps as described above.
+1. In ui_builder: Menu > `File` > `Add tab` > `robot_tests_edi.ui`.
+1. Either use the `start state publisher` button, or in terminal: `roslaunch valkyrie_testing_edi robot_state.launch`.
+1. Press each test button and wait for the end of the test routine. All upper body routines start with the robot going to the nominal pose. All footsteps are relative to current robot location.
+
+### Running Multisense
+1. Get at least to step 9. (`Motor on`) in the [Start up](https://github.com/openhumanoids/wiki/wiki/Valkyrie-Operation/_edit#start-up-ihmc-010-as-of-june-2018) steps as described above.
+1. In terminal: `roslaunch valkyrie_testing_edi robot_state.launch` (if not already running).
+1. In terminal: `ssh zelda`, then `roslaunch multisense_bringup ~/multisense.launch` .
+1. Either use rqr Dynamic Reconfigure plugin or use the terminal to set the `motor_speed` (eg., 3.0). The laser will start rotating when you subscribe to the point cloud topic.
 
 **DO NOT WALK IF YOU'VE SET planHomeNominal - the pelvis height sliders won't work and it will fall**
 
