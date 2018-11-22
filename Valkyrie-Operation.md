@@ -1,34 +1,59 @@
 #### NASA's instructions to: [Getting-Valkyrie-Walking-With-IHMC's-Controller](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/Getting-Valkyrie-Walking-With-IHMC's-Controller)
 
-___________________________________________________________________
-**_These are the new 0.10 controller instructions that are subject to change. They are quite complicated so if you have any questions please do ask Wolf._**
+### Power up
+1. Turn on both power supplies.
+1. Turn on the robot (power button on the shoulder).
 
-1. Be A Robot
-5. Start IHMC controller from ui_builder
-6. Run ``runval`` on the visualizer computer and start ``JointStatePublisher`` in group ``7.control``
-7. Logic Power On in ui_builder
-8. Add new tab to ui_builder: ihmc_robot_status.ui
-9. Turn on the E-Stop
-10. Motor Power On
-11. Servo groups individually and park shortly after (to initialise), manually initialise joints by moving them slightly in parked mode until all RInit columns are green (this does not apply to the thumb rolls and hands)
-12. Once all motors are initialised, servo the groups
-13. Start eclipse
-14. Start RemoteValkyrieVisualizer and connect to the link04 session (if errors are shown upon starting, click Proceed - it's fine)
-15. While hanging, change the high level mode to "Calibration" - the procedure will complete automatically
-16. Lower the robot onto the ground
-17. **DO NOT SET THE DESIRED HEIGHT ON THE SLIDERBOARD - LEAVE IT AT 0!!**
-18. Change to High Level Control
-19. In Procman Sheriff, execute the start_ui script
-20. Start logging and video capture!
+### Start up (IHMC 0.10 as of June 2018)
+1. Start `ui_builder`.
+1. Add tab with robot config: Menu > `File` > `Add tab(s)(config file)` > `mission_control_val_D.uic`.
+1. `Start Valkyrie Core`.
+1. `Start IHMC Controller`.
+1. In terminal: `ssh link`, then `cd ~/valkyrie && ./runROSNetworkProcessor.sh`.
+1. In ui_builder: `Logic On`.
+1. In ui_builder: Menu > `File` > `Add tab` > `robot_status.ui`.
+1. Turn on the e-stop.
+1. In ui_builder: `Motor On` (LEDs go purple then blue).
+1. Servo groups individually and park shortly after (to initialise), manually initialise joints by moving them slightly in parked mode until all Init columns are green (this does not apply to the thumb rolls and hands)
+1. Once all motors are initialised, servo the groups
+
+### Running tests
+1. In ui_builder: Menu > `File` > `Add tab` > `robot_tests_edi.ui`.
+1. Either use the `start state publisher` button, or in terminal: `roslaunch valkyrie_testing_edi robot_state.launch`.
+
+### Running Multisense
+1. In terminal: `roslaunch valkyrie_testing_edi robot_state.launch` (if not already running).
+1. In terminal: `ssh zelda`, then `roslaunch multisense_bringup ~/multisense.launch` .
+1. Either use rqr Dynamic Reconfigure plugin or use the terminal to set the `motor_speed` (eg., 3.0). The laser will start rotating when you subscribe to the point cloud topic.
+
+### Running IHMC controller
+1. Start eclipse (from the terminal)
+1. Start RemoteValkyrieVisualizer and connect to the link04 session (if errors are shown upon starting, click Proceed - it's fine)
+1. While hanging, change the high level mode to "Calibration" - the procedure will complete automatically
+1. Lower the robot onto the ground
+1. Change to High Level Control
 
 **DO NOT WALK IF YOU'VE SET planHomeNominal - the pelvis height sliders won't work and it will fall**
 
 **THERE IS A KNOWN ISSUE THAT WILL CAUSE THE ROBOT TO CRASH/FALL AFTER ABOUT 45mins - DO NOT GIVE IT TOO MUCH SLACK!**
 
+### Shutdown
+
+1. Put some slack into the support mechanism.
+1. (In remote visualizer) Open the ```Low Level Control Mode``` dropdown and select ```stand prep```.
+1. In ui_builder: `Stop Valkyrie Core`.
+1. Shutdown on-board pcs:
+```
+shutdown_zelda
+shutdown_link
+```
+1. Turn off Valkyrie: [the switch is located behind the right shoulder, on the backpack](https://github.com/NASA-JSC-Robotics/valkyrie/wiki/images/RobotPowerButton.png).
+1. Turn off power supplies.
+
 ___________________________________________________________________
 
 **_These are the new 0.10 controller instructions for development of new controllers. They are quite complicated so if you have any questions please do ask Wolf._**
-
+Outdated!!!!
 1. Be A Robot
 2. Stop Being A Robot
 3. Start smtcore on visualizer in terminal
