@@ -17,6 +17,12 @@
 1. Servo groups individually and park shortly after (to initialise), manually initialise joints by moving them slightly in parked mode until all Init columns are green (this does not apply to the thumb rolls and hands)
 1. Once all motors are initialised, servo the groups
 
+### Starting custom controller
+1. To start the controller manager with output in the terminal:
+    1. On link: `start_val_deploy_D` (this is alias for `roslaunch val_deploy val_comm_control.launch model_file:=model/urdf/valkyrie_D.urdf io_file:=robonet_io_config/full_main.io`)
+    1. On link: `rosrun power_api pdbmti_boot 20`
+1. Spawn your controller
+
 ### Running IHMC controller
 1. Finish all [Start up](https://github.com/openhumanoids/wiki/wiki/Valkyrie-Operation/_edit#start-up-ihmc-010-as-of-june-2018) steps as described above.
 1. Start eclipse (from the terminal)
